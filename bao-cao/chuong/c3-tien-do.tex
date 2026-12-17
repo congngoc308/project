@@ -1,0 +1,141 @@
+\chapter{Quản lý tiến độ}
+\label{ch:tien-do}
+
+Lịch biểu được lập theo các bước: định nghĩa hoạt động từ gói công việc của WBS, sắp xếp thứ tự phụ thuộc, ước lượng thời gian bằng PERT, tìm đường găng bằng phương pháp CPM, rồi vẽ Gantt. Đơn vị thời gian là \textbf{ngày làm việc}, mỗi tuần 5 ngày. Mỗi thành viên dành khoảng 4 giờ mỗi ngày cho dự án, vì còn học các học phần khác. Ngày 0 là sáng thứ Hai \NgayBatDau.
+
+\section{Danh sách hoạt động và quan hệ phụ thuộc}
+
+Có \SoHoatDong{} hoạt động, mỗi hoạt động ứng với một gói công việc. Tất cả quan hệ phụ thuộc đều là kết thúc -- bắt đầu (FS), không có độ trễ. Những phụ thuộc đáng chú ý:
+\begin{itemize}
+\item D (lập kế hoạch) chạy song song với khảo sát B. D chỉ cần xong trước khi viết báo cáo P, nên có độ dự trữ lớn.
+\item J (giao diện vận hành) cần cả thiết kế giao diện F và CSDL G, vì màn hình gọi API trên các bảng đã có.
+\item K (giao diện quản lý) cần I, vì màn phiếu điều tra và báo cáo AvT dựa trên API kiểm soát; K cũng cần J để dùng lại khung giao diện.
+\item M (kiểm thử theo AC) cần cả K và dữ liệu mẫu L.
+\end{itemize}
+
+\section{Ước lượng thời gian bằng PERT}
+\label{sec:pert}
+
+Mỗi hoạt động có ba ước lượng: lạc quan $o$, khả dĩ nhất $m$, bi quan $p$. Ba con số này do người phụ trách đưa ra, dựa trên khối lượng chức năng và kinh nghiệm của nhóm. Thời gian kỳ vọng và độ lệch chuẩn được tính theo công thức:
+\[
+t_e = \frac{o + 4m + p}{6},\qquad \sigma = \frac{p - o}{6}.
+\]
+Thời lượng dùng để lập lịch là $t_e$ làm tròn đến ngày (Bảng~\ref{tab:hoat-dong}).
+
+{\small
+\begin{longtable}{@{}c c L{6.2cm} c c c c c c@{}}
+\caption{Hoạt động, phụ thuộc và ước lượng PERT (ngày)}\label{tab:hoat-dong}\\
+\toprule
+\hdr \thead{Mã} & \thead{WBS} & \thead{Hoạt động} & \thead{Trước} & \thead{$o$} & \thead{$m$} & \thead{$p$} & \thead{$t_e$} & \thead{D}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{WBS} & \thead{Hoạt động} & \thead{Trước} & \thead{$o$} & \thead{$m$} & \thead{$p$} & \thead{$t_e$} & \thead{D}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inp{sinh/bang_hoat_dong}
+\end{longtable}
+}
+
+Trên đường găng, tổng thời gian kỳ vọng là \TeDuongGang{} ngày, độ lệch chuẩn là $\sigma = \sqrt{\sum \sigma_i^2} = \SdDuongGang$ ngày. Hạn nộp 15/01/2027 (thứ Sáu) ứng với mốc ngày \HanNgay. Giả sử thời gian dự án có phân phối chuẩn, xác suất xong trước hạn là
+\[
+P(T \le \HanNgay) = \Phi\!\left(\frac{\HanNgay - \TeDuongGang}{\SdDuongGang}\right) \approx \XacSuatHan\%.
+\]
+
+\section{Sơ đồ mạng và đường găng}
+
+Hình~\ref{fig:mang} là sơ đồ mạng dạng nút hoạt động (AON). Mỗi nút ghi ES, D, EF ở hàng trên và LS, TF, LF ở hàng dưới. Ở đây ES, EF là thời điểm bắt đầu và kết thúc sớm nhất; LS, LF là thời điểm muộn nhất; TF là độ dự trữ toàn phần. Nút và mũi tên màu đỏ thuộc đường găng.
+
+\begin{landscape}
+\thispagestyle{plain}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.98cm, y=1.35cm]
+\input{sinh/so_do_mang}
+\end{tikzpicture}
+
+\vspace{0.6cm}
+\begin{tikzpicture}[font=\small]
+\node[draw=xam, rounded corners=2pt, inner sep=1pt] at (0,0) {\aon{ES}{D}{EF}{Mã}{LS}{TF}{LF}};
+\node[right=0.4cm, align=left] at (0.9,0) {ES, EF: bắt đầu, kết thúc sớm nhất\\ LS, LF: bắt đầu, kết thúc muộn nhất\\ D: thời lượng; TF: dự trữ toàn phần (ngày)};
+\draw[edgecrit] (7.6,0.2) -- (8.6,0.2) node[right] {đường găng};
+\draw[edgeact] (7.6,-0.3) -- (8.6,-0.3) node[right] {quan hệ khác};
+\end{tikzpicture}
+\caption{Sơ đồ mạng AON, đơn vị ngày làm việc}
+\label{fig:mang}
+\end{figure}
+\end{landscape}
+
+Bảng~\ref{tab:cpm} cho kết quả lượt đi và lượt về. Cột FF là dự trữ tự do, tức số ngày hoạt động được phép trễ mà không làm chậm hoạt động sau nó.
+
+{\small
+\begin{longtable}{@{}c c c c c c c c c c c@{}}
+\caption{Kết quả tính CPM}\label{tab:cpm}\\
+\toprule
+\hdr \thead{Mã} & \thead{D} & \thead{ES} & \thead{EF} & \thead{LS} & \thead{LF} & \thead{TF} & \thead{FF} & \thead{Từ ngày} & \thead{Đến ngày} & \thead{Găng}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{D} & \thead{ES} & \thead{EF} & \thead{LS} & \thead{LF} & \thead{TF} & \thead{FF} & \thead{Từ ngày} & \thead{Đến ngày} & \thead{Găng}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inp{sinh/bang_cpm}
+\end{longtable}
+}
+
+\textbf{Đường găng} là \DuongGang, dài \TongNgay{} ngày làm việc, kết thúc ngày \NgayKetThucKH. Hoạt động nào trên đường găng bị trễ một ngày thì cả dự án trễ một ngày. Ngược lại, giao diện vận hành J có 8 ngày dự trữ, thiết kế giao diện F có 15 ngày, dữ liệu mẫu L có 5 ngày. Vì vậy, khi backend gặp khó, nhóm có thể tạm chuyển người làm giao diện sang hỗ trợ kiểm thử mà không làm chậm dự án.
+
+Có thể nhận thấy phần lớn đường găng do một người (C) phụ trách: G, H, I là backend. Đây là rủi ro tập trung nguồn lực, được ghi trong sổ rủi ro (R05, Bảng~\ref{tab:so-rui-ro}).
+
+\section{Biểu đồ Gantt và các mốc}
+
+Hình~\ref{fig:gantt} là biểu đồ Gantt theo ngày làm việc, nhóm theo WBS mức 2. Thanh màu đỏ là hoạt động găng.
+
+\begin{landscape}
+\thispagestyle{plain}
+\begin{figure}[H]
+\centering
+\begin{ganttchart}[
+  x unit=0.205cm, y unit chart=0.52cm, y unit title=0.5cm,
+  hgrid, vgrid={*4{draw=none},{dotted,draw=xam!60}},
+  title/.append style={fill=nhat, draw=xam!50},
+  title label font=\scriptsize\bfseries,
+  bar/.append style={fill=xanh!70, draw=none},
+  bar label font=\scriptsize, group label font=\scriptsize\bfseries,
+  group/.append style={fill=black!70, draw=none},
+  group height=.25, group peaks height=.15, group peaks width=0.5,
+  milestone/.append style={fill=nhan, draw=none}, milestone label font=\scriptsize\itshape,
+  bar height=.55, bar top shift=.22,
+]{1}{\GanttSoO}
+\input{sinh/gantt}
+\end{ganttchart}
+\caption{Biểu đồ Gantt kế hoạch (mỗi ô là một ngày làm việc; tuần 1 bắt đầu \NgayBatDau)}
+\label{fig:gantt}
+\end{figure}
+\end{landscape}
+
+\begin{table}[H]
+\centering\small
+\caption{Các mốc của dự án}
+\label{tab:moc}
+\begin{tabularx}{\textwidth}{@{}l Y l l@{}}
+\toprule
+\hdr \thead{Mốc} & \thead{Nội dung} & \thead{Kế hoạch} & \thead{Thực tế}\\
+\midrule
+M1 & Project Charter được duyệt & 11/09/2026 & 11/09/2026\\
+M2 & Yêu cầu và 18 AC được duyệt & 02/10/2026 & 29/09/2026\\
+M3 & Thiết kế được duyệt & 16/10/2026 & 09/10/2026\\
+M4 & Xong backend (18 AC đạt ở mức API) & 20/11/2026 & 05/11/2026\\
+M5 & Xong giao diện bốn vai trò & 04/12/2026 & 17/11/2026\\
+M6 & Kiểm thử xong, đóng gói Docker & 21/12/2026 & 04/12/2026\\
+M7 & Nghiệm thu nội bộ & 23/12/2026 & 08/12/2026\\
+M8 & Nộp báo cáo & 04/01/2027 & dự kiến 08/01/2027\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cột thực tế được cập nhật ở mỗi buổi họp tuần. Phân tích chênh lệch giữa kế hoạch và thực tế bằng EVM nằm ở Mục~\ref{sec:evm}.

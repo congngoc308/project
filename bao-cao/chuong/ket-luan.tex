@@ -1,0 +1,31 @@
+\chapter*{Kết luận}
+\addcontentsline{toc}{chapter}{Kết luận}
+\markboth{Kết luận}{}
+
+\section*{Kết quả đạt được}
+
+Dự án đã xây dựng xong hệ thống quản lý bếp cho nhà hàng bia hơi, đáp ứng mục tiêu đặt ra trong Project Charter:
+\begin{itemize}
+\item \textbf{Về sản phẩm:} web app cho bốn vai trò, đạt 18/18 tiêu chí nghiệm thu và 24/24 test tự động. Kịch bản ``1\,kg bò, mới 5 đĩa đã hết'' phát hiện đúng 900\,g thất thoát, khoảng 225.000\,đ, gắn với ca và bếp trưởng đã ký. Hệ thống chạy được trên máy mới bằng một lệnh Docker.
+\item \textbf{Về quản lý dự án:} có đủ Charter, WBS và WBS Dictionary, lịch biểu với đường găng và Gantt, ngân sách và đường cơ sở chi phí, kế hoạch chất lượng, RACI, kế hoạch truyền thông, sổ rủi ro, quy trình kiểm soát thay đổi. Tại ngày \NgayDo, dự án nhanh hơn kế hoạch (SPI = \SPI) và vượt nhẹ BAC (CPI = \CPI). Phần vượt nằm trong dự phòng rủi ro, nên không phải dùng dự phòng quản lý.
+\end{itemize}
+
+\section*{Bài học kinh nghiệm}
+
+\begin{enumerate}
+\item \textbf{Viết tiêu chí nghiệm thu bằng ví dụ số ngay từ đầu.} Câu như ``1\,kg bò, 5 đĩa, trả 0\,g thì thiếu 900\,g'' vừa là yêu cầu, vừa là test, vừa là kịch bản trình diễn. Đây là lý do chính giúp phần backend xong sớm hơn kế hoạch.
+\item \textbf{Đặt quy tắc quan trọng ở tầng thấp nhất có thể.} Trigger chặn sửa, xóa sổ kho ở CSDL đáng tin hơn một lời dặn trong mã. Nhờ vậy rủi ro R06, R07 được đóng sớm.
+\item \textbf{Dự phòng phải có thật.} Ba lần thay đổi giao diện đều đến từ người dùng thật, sau khi họ cầm máy tính bảng. Nếu không có 10\% dự phòng và quy trình CR, các thay đổi này đã làm vỡ ngân sách hoặc làm trễ mốc.
+\item \textbf{Rà lại đề bài định kỳ.} Đến cuối dự án, nhóm mới phát hiện dữ liệu mẫu chưa đúng bối cảnh ``nhà hàng bia hơi'' (R15, CR-05). Nên đối chiếu đề bài ở mỗi mốc, không chỉ lúc khởi tạo.
+\item \textbf{Tránh dồn đường găng cho một người.} Phần lớn hoạt động găng do một người phụ trách (R05). Ở dự án sau, nên chia backend cho hai người ngay từ đầu.
+\end{enumerate}
+
+\section*{Hướng phát triển}
+
+\begin{itemize}
+\item Kết nối cân điện tử qua cổng USB hoặc Bluetooth để bỏ bước nhập tay (CR-06).
+\item Tích hợp với hệ thống quầy (Dự án 2): dùng chung danh mục bàn, đơn và hóa đơn.
+\item Chạy thử nhiều tuần với dữ liệu thật để hiệu chỉnh ngưỡng hai tầng theo từng nguyên liệu.
+\item Làm các mục ``Nên có'' của bản mô tả: gợi ý đặt hàng theo tồn tối thiểu, báo cáo xu hướng theo nhà cung cấp.
+\item Chuyển cập nhật tức thời sang Postgres LISTEN/NOTIFY để chạy được nhiều worker.
+\end{itemize}

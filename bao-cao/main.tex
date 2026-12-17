@@ -1,0 +1,130 @@
+% Báo cáo dự án MI4414: Xây dựng hệ thống quản lý bếp ở nhà hàng bia hơi
+% Biên dịch: latexmk -xelatex main.tex   (hoặc xelatex main.tex hai lần)
+% Số liệu tiến độ, chi phí, EVM sinh bằng: python tools/sinh_so_lieu.py
+\documentclass[13pt,a4paper,oneside]{extreport}
+
+% ------------------------------------------------------------ thông tin cần điền
+\newcommand\TruongKhoa{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\newcommand\Khoa{KHOA TOÁN -- TIN}
+\newcommand\HocPhan{MI4414}
+\newcommand\MaLop{174393}
+\newcommand\GiangVien{\makebox[6cm]{\dotfill}}
+\newcommand\SoNhom{11}
+\newcommand\TenDuAn{Xây dựng hệ thống quản lý bếp ở nhà hàng bia hơi}
+
+\usepackage[vietnamese]{babel}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm,headheight=16pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,tabularx,array,multirow,makecell}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,fit,calc,backgrounds,matrix}
+\usepackage[edges]{forest}
+\usepackage{pgfgantt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pdflscape}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\captionsetup[table]{position=top}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{verbatim}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{bookmark}
+
+% ------------------------------------------------------------ màu và kiểu
+\definecolor{nhan}{HTML}{B4472A}      % màu nhấn (paprika, cùng màu giao diện hệ thống)
+\definecolor{nhat}{HTML}{F4EFE9}
+\definecolor{xam}{HTML}{6B645C}
+\definecolor{crit}{HTML}{C0392B}
+\definecolor{xanh}{HTML}{2E6E8E}
+\definecolor{luc}{HTML}{3D7A4A}
+\definecolor{vang}{HTML}{D9A21B}
+
+\titleformat{\chapter}[display]{\bfseries\Large}{\color{nhan}\MakeUppercase{\chaptername}~\thechapter}{4pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries}{\thesubsection}{0.6em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{xam}\TenDuAn}
+\fancyhead[R]{\small\color{xam}\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand\thead[1]{\textbf{#1}}
+\newcommand\hdr{\rowcolor{nhat}}
+\newcommand\dong{\,đ}
+
+\tikzset{
+  nodeact/.style={draw=xam, rounded corners=2pt, inner sep=1pt, fill=white, line width=0.6pt},
+  nodecrit/.style={draw=crit, rounded corners=2pt, inner sep=1pt, fill=crit!8, line width=1.2pt},
+  edgeact/.style={-{Stealth[length=5pt]}, draw=xam, line width=0.6pt},
+  edgecrit/.style={-{Stealth[length=5pt]}, draw=crit, line width=1.2pt}}
+% ô nút trong sơ đồ mạng AON: ES | D | EF / mã / LS | TF | LF
+\newcommand\aon[7]{%
+  \begin{tabular}{@{}c|c|c@{}}
+  \scriptsize #1 & \scriptsize #2 & \scriptsize #3\\\hline
+  \multicolumn{3}{c}{\small\bfseries #4}\\\hline
+  \scriptsize #5 & \scriptsize #6 & \scriptsize #7
+  \end{tabular}}
+
+% \input mở rộng được (nguyên thủy TeX), dùng trong bảng để \midrule theo sau không lỗi
+\makeatletter\newcommand\inp[1]{\@@input #1.tex }\makeatother
+\input{sinh/so_lieu_tien_do}
+\input{sinh/so_lieu_chi_phi}
+\input{sinh/so_lieu_evm}
+\input{sinh/gantt_so_o}
+\input{sinh/so_lieu_hoat_dong}
+
+\begin{document}
+\input{chuong/bia}
+
+\pagenumbering{roman}
+\tableofcontents
+\listoffigures
+\listoftables
+\input{chuong/mo-dau}
+
+\cleardoublepage
+\pagenumbering{arabic}
+\input{chuong/c1-khoi-tao}
+\input{chuong/c2-pham-vi}
+\input{chuong/c3-tien-do}
+\input{chuong/c4-chi-phi}
+\input{chuong/c5-chat-luong}
+\input{chuong/c6-nguon-luc}
+\input{chuong/c7-truyen-thong}
+\input{chuong/c8-rui-ro}
+\input{chuong/c9-tich-hop}
+\input{chuong/c10-ket-qua}
+\input{chuong/ket-luan}
+\input{chuong/tai-lieu}
+\appendix
+\renewcommand\chaptername{Phụ lục}
+\input{chuong/phu-luc}
+\end{document}

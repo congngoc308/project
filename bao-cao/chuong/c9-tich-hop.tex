@@ -1,0 +1,193 @@
+\chapter{Quản lý tích hợp, giám sát và kiểm soát}
+\label{ch:tich-hop}
+
+\section{Tính nhất quán của kế hoạch}
+
+Các kế hoạch thành phần được lập từ cùng một nguồn là WBS, nên khớp nhau theo chuỗi sau:
+\[
+\text{Yêu cầu (F, AC)} \to \text{Gói công việc WBS} \to \text{Hoạt động (A--P)} \to \text{Lịch biểu} \to \text{Chi phí} \to \text{Đường cơ sở} \to \text{EVM}.
+\]
+\begin{itemize}
+\item Mỗi gói công việc ở mức thấp nhất của WBS ứng với đúng một hoạt động trong lịch biểu (cột WBS ở Bảng~\ref{tab:hoat-dong}). Mỗi hoạt động có đúng một dòng chi phí (Bảng~\ref{tab:chi-phi-hd}) và đúng một người chịu trách nhiệm A trong RACI (Bảng~\ref{tab:raci}).
+\item Mỗi yêu cầu chức năng gắn với ít nhất một AC (Bảng~\ref{tab:yc-chuc-nang}). Mỗi AC gắn với một gói xây dựng và một test (Bảng~\ref{tab:truy-vet}).
+\item Đường cơ sở chi phí được tính từ chính lịch biểu (Mục~\ref{sec:duong-co-so}). Vì vậy, PV trong EVM khớp với Gantt: thay đổi thời lượng một hoạt động thì cả Gantt, đường cơ sở và PV cùng đổi.
+\item Mỗi rủi ro cao có chủ rủi ro, là người đã chịu trách nhiệm gói công việc liên quan. Dự phòng rủi ro trong ngân sách tương ứng với các rủi ro này.
+\end{itemize}
+Để giữ nhất quán, toàn bộ số liệu lịch biểu, chi phí và EVM trong báo cáo được sinh từ một tệp giả định duy nhất (\texttt{bao-cao/tools/sinh\_so\_lieu.py}). Sửa một giả định rồi chạy lại thì mọi bảng và hình cùng được cập nhật.
+
+\section{Giám sát tiến độ và chi phí}
+
+Quy trình giám sát hằng tuần:
+\begin{enumerate}
+\item Tối thứ Sáu, từng thành viên cập nhật phần trăm hoàn thành và số giờ thực tế cho các hoạt động mình phụ trách. Phần trăm hoàn thành được đo theo sản phẩm: một gói xây dựng chỉ được tính 100\% khi các AC liên quan đã đạt test.
+\item Quản lý dự án tính PV, EV, AC, SPI, CPI và cập nhật cột thực tế của bảng mốc (Bảng~\ref{tab:moc}).
+\item Buổi họp tuần xem xét các chỉ số, rủi ro và yêu cầu thay đổi, rồi quyết định hành động khắc phục nếu cần.
+\item Hai tuần một lần, gửi báo cáo tình trạng cho chủ quán và giảng viên.
+\end{enumerate}
+
+\section{Quản lý giá trị thu được (EVM)}
+\label{sec:evm}
+
+\subsection{Các đại lượng}
+
+Theo PMBOK~\cite{pmbok6} và~\cite{fleming}, với BAC là ngân sách của các gói công việc (\BAC{} triệu đồng):
+\begin{align*}
+SV &= EV - PV, & CV &= EV - AC, & SPI &= EV/PV, & CPI &= EV/AC,\\
+EAC &= BAC/CPI, & ETC &= EAC - AC, & VAC &= BAC - EAC, & TCPI &= \frac{BAC - EV}{BAC - AC}.
+\end{align*}
+
+\subsection{Kết quả đo theo kỳ}
+
+Bảng~\ref{tab:evm-ky} cho kết quả ở bốn thời điểm. Lần đo gần nhất là ngày \NgayDo{} (ngày làm việc thứ \NgayDoSo). Bảng~\ref{tab:evm-hd} chi tiết từng hoạt động ở lần đo này.
+
+\begin{table}[H]
+\centering\small
+\caption{Kết quả EVM theo kỳ (triệu đồng)}
+\label{tab:evm-ky}
+\begin{tabular}{@{}l r r r r r c c@{}}
+\toprule
+\hdr \thead{Ngày đo} & \thead{PV} & \thead{EV} & \thead{AC} & \thead{SV} & \thead{CV} & \thead{SPI} & \thead{CPI}\\
+\midrule
+\inp{sinh/bang_evm_ky}
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small
+\begin{longtable}{@{}c L{5cm} c c c r r r@{}}
+\caption{EVM theo hoạt động tại ngày \NgayDo{} (triệu đồng)}\label{tab:evm-hd}\\
+\toprule
+\hdr \thead{Mã} & \thead{Hoạt động} & \thead{Bắt đầu} & \thead{Kết thúc} & \thead{Xong} & \thead{PV} & \thead{EV} & \thead{AC}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{Hoạt động} & \thead{Bắt đầu} & \thead{Kết thúc} & \thead{Xong} & \thead{PV} & \thead{EV} & \thead{AC}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inp{sinh/bang_evm_hd}
+\midrule
+& \textbf{Cộng} & & & & \textbf{\PV} & \textbf{\EV} & \textbf{\AC}\\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=7.2cm,
+  xlabel={Tuần}, ylabel={Triệu đồng (cộng dồn)},
+  xmin=0, xmax=18.5, ymin=0, ymax=56, xtick={1,...,18}, ytick={0,10,20,30,40,50},
+  grid=major, grid style={line width=0.3pt, draw=black!12}, axis lines=left,
+  tick label style={font=\small}, label style={font=\small},
+  legend style={at={(0.02,0.98)}, anchor=north west, draw=none, font=\small, fill=white},
+  legend cell align=left,
+  every axis plot/.append style={line width=1.2pt},
+]
+\addplot[color=xanh] table {sinh/evm_pv.dat};
+\addlegendentry{PV (kế hoạch)}
+\addplot[color=luc, mark=*, mark size=1.3pt] table {sinh/evm_ev.dat};
+\addlegendentry{EV (giá trị thu được)}
+\addplot[color=nhan, mark=square*, mark size=1.2pt] table {sinh/evm_ac.dat};
+\addlegendentry{AC (chi phí thực tế)}
+\addplot[color=xam, dotted, line width=0.8pt] coordinates {(0,\DuongCoSoSo) (18.5,\DuongCoSoSo)};
+\addlegendentry{Đường cơ sở có dự phòng}
+\draw[black!60, dashed, line width=0.6pt] (axis cs:\EVMx,0) -- (axis cs:\EVMx,54) node[above, font=\scriptsize] {ngày đo \NgayDo};
+\end{axis}
+\end{tikzpicture}
+\caption{Đường cong PV, EV, AC}
+\label{fig:evm}
+\end{figure}
+
+\subsection{Phân tích tại ngày \NgayDo}
+
+\begin{table}[H]
+\centering\small
+\caption{Chỉ số EVM và dự báo tại ngày \NgayDo}
+\label{tab:evm-chi-so}
+\begin{tabularx}{\textwidth}{@{}l r Y@{}}
+\toprule
+\hdr \thead{Chỉ số} & \thead{Giá trị} & \thead{Ý nghĩa}\\
+\midrule
+PV & \PV{} tr.\,đ & Theo kế hoạch, đến nay phải xong \PhanTramKH\% khối lượng\\
+EV & \EV{} tr.\,đ & Thực tế đã xong \PhanTramXong\% khối lượng\\
+AC & \AC{} tr.\,đ & Chi phí (giờ công quy tiền) đã bỏ ra\\
+SV & \SV{} tr.\,đ & Dương: \textbf{nhanh hơn kế hoạch}\\
+CV & \CV{} tr.\,đ & Âm: \textbf{vượt chi phí} so với khối lượng đã làm\\
+SPI & \SPI & Mỗi ngày làm được khối lượng của 1,11 ngày kế hoạch\\
+CPI & \CPI & Mỗi 1 đồng bỏ ra thu về 0,96 đồng giá trị\\
+EAC $=$ BAC/CPI & \EACa{} tr.\,đ & Dự báo tổng chi phí nếu hiệu quả chi phí giữ nguyên\\
+EAC $=$ AC $+$ (BAC $-$ EV) & \EACb{} tr.\,đ & Dự báo nếu phần còn lại làm đúng đơn giá kế hoạch\\
+EAC $=$ AC $+$ (BAC $-$ EV)/(CPI$\cdot$SPI) & \EACc{} tr.\,đ & Dự báo có tính cả tiến độ\\
+ETC & \ETC{} tr.\,đ & Chi phí còn cần để hoàn thành\\
+VAC & \VAC{} tr.\,đ & Dự kiến vượt BAC khoảng 2 triệu đồng\\
+TCPI (theo BAC) & \TCPI & Không thể đạt: không thể về đích trong BAC\\
+TCPI (theo đường cơ sở) & \TCPIb & Dễ đạt nếu dùng dự phòng rủi ro (\DuongCoSoTr{} tr.\,đ)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Đánh giá.} Dự án \textbf{nhanh hơn kế hoạch} (SPI = \SPI) nhưng \textbf{hơi vượt chi phí} (CPI = \CPI). Nhanh hơn vì phần backend làm nhanh hơn ước lượng: các quy tắc nghiệp vụ đã được viết thành AC từ trước, nên lập trình ít phải sửa đi sửa lại (mốc M4 sớm hơn hai tuần). Vượt chi phí do ba nguyên nhân chính:
+\begin{enumerate}
+\item Giao diện vận hành J tốn hơn kế hoạch khoảng 30\%, vì ba yêu cầu thay đổi giao diện CR-01, CR-02, CR-04 (Bảng~\ref{tab:so-thay-doi}).
+\item Kiểm thử M tốn hơn khoảng 25\%: lỗi ghi đồng thời và lỗi lệch tọa độ khi co giãn màn hình mất nhiều thời gian tìm nguyên nhân.
+\item Lập kế hoạch D tốn hơn khoảng 15\%, vì phải lập lại lịch biểu sau khi thống nhất phạm vi với nhóm Dự án~2.
+\end{enumerate}
+
+\textbf{Hành động khắc phục.} EAC (\EACa{} tr.\,đ) vượt BAC nhưng vẫn thấp hơn đường cơ sở có dự phòng (\DuongCoSoTr{} tr.\,đ). Vì vậy, quản lý dự án quyết định dùng khoảng 2 triệu đồng trong số \DuPhongRuiRo\dong{} dự phòng rủi ro, không cần xin dùng dự phòng quản lý. Phần còn lại là viết báo cáo (P) và nộp bài. Phần này được giữ đúng phạm vi: không nhận thêm chức năng mới, chỉ sửa lỗi nếu có.
+
+\section{Kiểm soát thay đổi}
+\label{sec:thay-doi}
+
+\subsection{Quy trình}
+
+Mọi thay đổi về phạm vi, lịch biểu hay chi phí sau khi đường cơ sở được duyệt đều đi qua quy trình ở Hình~\ref{fig:cr}. Thay đổi nhỏ (dưới 2 ngày công, không ảnh hưởng mốc) do quản lý dự án duyệt. Thay đổi lớn hơn, hoặc cần dùng dự phòng quản lý, do chủ quán duyệt.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  st/.style={draw=nhan, rounded corners=3pt, fill=white, align=center, font=\small, minimum width=2.4cm, minimum height=1cm, inner sep=3pt},
+  dc/.style={diamond, aspect=2, draw=nhan, fill=nhan!8, align=center, font=\small, inner sep=1pt},
+  ar/.style={-{Stealth[length=5pt]}, draw=xam, line width=0.7pt}, node distance=0.55cm and 0.6cm]
+\node[st] (a) {Ghi phiếu CR};
+\node[st, right=of a] (b) {Phân tích tác động\\phạm vi, tiến độ,\\chi phí, rủi ro};
+\node[dc, right=of b] (c) {Thay đổi\\nhỏ?};
+\node[st, above right=0.2cm and 0.7cm of c] (d) {Quản lý dự án\\duyệt};
+\node[st, below right=0.2cm and 0.7cm of c] (e) {Chủ quán\\duyệt};
+\node[st, right=3.6cm of c] (f) {Cập nhật kế hoạch,\\đường cơ sở,\\sổ thay đổi};
+\node[st, below=1.1cm of f] (g) {Thực hiện,\\kiểm tra, đóng CR};
+\node[st, below=1.1cm of b, draw=xam] (h) {Từ chối,\\báo người đề xuất};
+\draw[ar] (a) -- (b); \draw[ar] (b) -- (c);
+\draw[ar] (c) |- node[pos=0.25, left, font=\scriptsize] {có} (d);
+\draw[ar] (c) |- node[pos=0.25, left, font=\scriptsize] {không} (e);
+\draw[ar] (d) -| node[pos=0.25, above, font=\scriptsize] {đồng ý} (f);
+\draw[ar] (e) -| node[pos=0.25, below, font=\scriptsize] {đồng ý} (f);
+\draw[ar] (f) -- (g);
+\draw[ar, dashed] (e.south) |- node[pos=0.75, below, font=\scriptsize] {không đồng ý} (h.east);
+\end{tikzpicture}
+\caption{Quy trình kiểm soát thay đổi}
+\label{fig:cr}
+\end{figure}
+
+\subsection{Sổ thay đổi}
+
+\begin{table}[H]
+\centering\small
+\caption{Sổ thay đổi}
+\label{tab:so-thay-doi}
+\begin{tabularx}{\textwidth}{@{}l L{1.7cm} Y L{3.6cm} L{1.9cm}@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Người đề xuất} & \thead{Nội dung} & \thead{Tác động} & \thead{Quyết định}\\
+\midrule
+CR-01 & Chủ quán, bếp trưởng & Giao diện riêng theo vai trò cho máy tính bảng; tự co giãn theo màn hình & J, K thêm khoảng 3 ngày công; không đổi mốc & Chủ quán duyệt, dùng dự phòng\\
+CR-02 & Quản lý nhà hàng & Thêm bước ``Đã bưng'': phục vụ xác nhận đã mang món ra bàn (không tác động kho) & H, J thêm 1 ngày; thêm migration và test & QLDA duyệt\\
+CR-03 & Thủ kho & Đổi mã PIN sang 5 chữ số cố định, gõ đủ là tự đăng nhập & 0,5 ngày; không đổi mốc & QLDA duyệt\\
+CR-04 & Nhân viên phục vụ & Màn phục vụ mặc định nền sáng, có nút Sáng, Tối, Tự động & J thêm 1 ngày & QLDA duyệt\\
+CR-05 & Nhóm dự án (rà soát đề bài) & Đưa bối cảnh về nhà hàng bia hơi: thực đơn món nhắm, ghi rõ bia thuộc quầy & L, P thêm 0,5 ngày; test đổi tên món, vẫn đạt 24/24 & QLDA duyệt (\NgayDo)\\
+CR-06 & Bếp trưởng & Kết nối trực tiếp cân điện tử & Ngoài phạm vi, cần phần cứng; ước tính 8--10 ngày & Từ chối, ghi vào hướng phát triển\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ngoài sổ thay đổi, mã nguồn được quản lý bằng Git: mỗi thay đổi đã duyệt ứng với một hoặc vài commit, nên có thể truy ngược từ CR đến dòng mã đã sửa.

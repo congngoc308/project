@@ -1,0 +1,238 @@
+\chapter{Kết quả thực hiện dự án}
+\label{ch:ket-qua}
+
+\section{Hoàn thành sản phẩm bàn giao}
+
+\begin{table}[H]
+\centering\small
+\caption{Tình trạng sản phẩm bàn giao tại ngày \NgayDo}
+\label{tab:tinh-trang-bg}
+\begin{tabularx}{\textwidth}{@{}l Y L{4.6cm} l@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Sản phẩm} & \thead{Minh chứng} & \thead{Trạng thái}\\
+\midrule
+D1 & Charter, kế hoạch quản lý dự án & Chương 1--9 báo cáo này & Xong\\
+D2 & Bản mô tả v1.5, 18 AC & Bảng~\ref{tab:ac} & Xong\\
+D3 & Tài liệu thiết kế & \texttt{docs/SO\_DO\_HE\_THONG.md} (19 sơ đồ) & Xong\\
+D4 & Thiết kế giao diện & \texttt{docs/GIAO\_DIEN.md}; Mục~\ref{sec:giao-dien} & Xong\\
+D5 & Mã nguồn backend & \texttt{backend/}: 44 tệp Python, khoảng 5.400 dòng; 2 migration Alembic & Xong\\
+D6 & Mã nguồn frontend & \texttt{frontend/src/}: 81 tệp TypeScript, khoảng 14.100 dòng & Xong\\
+D7 & Dữ liệu mẫu 30 ngày & \texttt{backend/seed/} & Xong\\
+D8 & Bộ kiểm thử theo AC & \texttt{backend/tests/}: 24 test, đạt 24/24 (Phụ lục~\ref{pl:test}) & Xong\\
+D9 & Đóng gói Docker, README & \texttt{docker-compose.yml}, \texttt{README.md}, \texttt{docs/DEMO.md} & Xong\\
+D10 & Biên bản nghiệm thu & Mục~\ref{sec:nghiem-thu} & Xong (nội bộ)\\
+D11 & Báo cáo dự án & Tài liệu này & Đang hoàn thiện\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Kiến trúc sản phẩm}
+
+Hệ thống là một web app ba lớp, chạy bằng Docker Compose với bốn dịch vụ: giao diện (React, cổng 5190), API (FastAPI, cổng 8010), CSDL chính và CSDL kiểm thử (PostgreSQL 16). Món mới, món xong và báo hết nguyên liệu được đẩy tức thời đến các máy tính bảng qua Server-Sent Events. Hai bảng \texttt{stock\_txns} (sổ giao dịch kho) và \texttt{audit\_log} (nhật ký) có trigger chặn UPDATE và DELETE, nên mọi sửa sai đều là giao dịch mới trỏ về bản gốc.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  b/.style={draw=nhan, rounded corners=3pt, fill=white, align=center, font=\small, minimum height=1cm, inner sep=4pt},
+  ar/.style={{Stealth[length=5pt]}-{Stealth[length=5pt]}, draw=xam, line width=0.7pt}]
+\node[b, minimum width=3.2cm] (t1) at (0,1.6) {Máy tính bảng\\phục vụ, bếp, thủ kho};
+\node[b, minimum width=3.2cm] (t2) at (0,-0.2) {Máy tính\\quản lý};
+\node[b, minimum width=3.6cm, fill=nhan!8] (fe) at (4.6,0.7) {\textbf{web}\\React 19, TypeScript\\Vite, Tailwind};
+\node[b, minimum width=3.8cm, fill=nhan!8] (api) at (9.2,0.7) {\textbf{api}\\FastAPI, SQLAlchemy\\phân quyền, SSE};
+\node[b, minimum width=3.2cm] (db) at (13.4,1.4) {\textbf{db}\\PostgreSQL 16\\trigger chỉ ghi thêm};
+\node[b, minimum width=3.2cm, draw=xam] (dbt) at (13.4,-0.2) {\textbf{db-test}\\CSDL kiểm thử};
+\draw[ar] (t1) -- (fe); \draw[ar] (t2) -- (fe); \draw[ar] (fe) -- node[above, font=\scriptsize] {HTTP /api} (api);
+\draw[ar] (api) -- (db); \draw[ar, dashed] (api) -- node[below, font=\scriptsize, sloped] {pytest} (dbt);
+\end{tikzpicture}
+\caption{Kiến trúc triển khai}
+\label{fig:kien-truc}
+\end{figure}
+
+\section{Minh chứng giao diện và chức năng}
+\label{sec:giao-dien}
+
+Các hình dưới đây chụp từ bản chạy Docker với dữ liệu mẫu 30 ngày, ngày \NgayDo, ca sáng. Màn phục vụ, bếp, thủ kho chụp ở khung máy tính bảng; màn quản lý chụp ở khung máy tính. Dải vàng trên cùng là thông báo đang dùng đồng hồ demo.
+
+\subsection{Phục vụ và bếp}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{hinh/dang-nhap.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{hinh/phuc-vu-dat-mon.jpg}
+\caption{Đăng nhập bằng PIN (trái) và màn đặt món của phục vụ (phải)}
+\label{fig:dat-mon}
+\end{figure}
+
+Phục vụ chọn bàn rồi chạm món để thêm vào đơn (F01). Thực đơn là các món nhắm của quán bia hơi. Món đang hết nguyên liệu hoặc hết món được hiện xám và không chọn được (AC-12, AC-14).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{hinh/bep-phieu-mon.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{hinh/phuc-vu-ban.jpg}
+\caption{Danh sách món của bếp (trái) và màn bàn, báo khách của phục vụ (phải)}
+\label{fig:bep}
+\end{figure}
+
+Bếp thấy món theo đúng thứ tự xác nhận (AC-01). Khi bấm \emph{Bắt đầu nấu}, kho trừ nguyên liệu theo công thức đang hiệu lực (AC-02). Món ``Bò xào'' của bàn B3 đã chuyển sang cột Đang nấu. Hủy hoặc làm lại món đang nấu cần bếp trưởng xác nhận bằng PIN (AC-04). Nút \emph{Báo hết nguyên liệu} khóa ngay các món liên quan (AC-12).
+
+\subsection{Bàn giao và cân mù}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{hinh/bep-nhan-ban-giao.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{hinh/thu-kho-can-tra.jpg}
+\caption{Bếp trưởng cân lại khi nhận bàn giao (trái) và thủ kho cân trả cuối ca (phải)}
+\label{fig:can-mu}
+\end{figure}
+
+Đây là hai màn thể hiện rõ nhất nguyên tắc ``số thực tế độc lập với lời khai''. Khi nhận bàn giao, bếp trưởng \textbf{không thấy} số thủ kho đã cân xuất, phải tự cân lại rồi ký bằng PIN; nếu lệch quá 5\,g thì không ký được (AC-07). Khi cân trả cuối ca, màn hình ghi rõ ``Cân mù'': thủ kho không thấy tồn trên sổ, nên không thể ``đếm cho khớp'' (AC-08). Bếp không vào được màn này.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{hinh/thu-kho-hom-nay.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{hinh/thu-kho-nhap-hang.jpg}
+\caption{Việc hôm nay của thủ kho (trái) và nhập hàng (phải)}
+\label{fig:thu-kho}
+\end{figure}
+
+\subsection{Quản lý: giám sát và giải trình}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{hinh/quan-ly-tong-quan.jpg}
+\caption{Tổng quan của quản lý}
+\label{fig:tong-quan}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{hinh/quan-ly-avt.jpg}
+\caption{Báo cáo AvT 7 ngày}
+\label{fig:avt}
+\end{figure}
+
+Báo cáo AvT (AC-16) cho từng nguyên liệu ở từng vị trí: lý thuyết (theo món đã bán), hao hụt đã ghi, thực tế, phần chưa giải thích được, mức so với ngưỡng và giá trị quy ra tiền. Báo cáo sắp theo tiền, lọc được theo vị trí, theo ca và xuất được Excel.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{hinh/quan-ly-dieu-tra-chi-tiet.jpg}
+\caption{Chi tiết một phiếu điều tra}
+\label{fig:dieu-tra}
+\end{figure}
+
+Phiếu điều tra (AC-11, AC-13) ghi rõ: thiếu 349\,g thịt gà, tương đương 42.596\,đ, trong ca chiều 16/12, người chịu trách nhiệm là bếp trưởng Trần Đức Hùng. Phiếu có tồn sổ lúc chốt, số thực đếm, lượng lý thuyết đã dùng và hao hụt đã ghi. Hệ thống gợi ý nguyên nhân kèm mức khả năng. Quản lý phải ghi căn cứ trước khi kết luận và tất toán. Phiếu còn hạn xử lý 40 giờ (hạn 48 giờ).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{hinh/quan-ly-mon.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{hinh/quan-ly-nguong.jpg}
+\caption{Món và công thức có phiên bản (trái); cài đặt ngưỡng hai tầng (phải)}
+\label{fig:mon-nguong}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{hinh/quan-ly-so-kho.jpg}\hfill
+\includegraphics[width=0.49\textwidth]{hinh/quan-ly-nhat-ky.jpg}
+\caption{Sổ giao dịch kho (trái) và nhật ký thao tác (phải), cả hai chỉ ghi thêm}
+\label{fig:so-kho}
+\end{figure}
+
+\section{Đối chiếu yêu cầu và mức độ đáp ứng nghiệp vụ}
+
+Bảng~\ref{tab:truy-vet} là ma trận truy vết từ tiêu chí nghiệm thu đến test tự động và kết quả. Kết quả lấy từ lần chạy \texttt{pytest} ngày \NgayDo{} trên CSDL kiểm thử (Phụ lục~\ref{pl:test}).
+
+{\small
+\providecommand\ok{\textcolor{luc}{\textbf{Đạt}}}
+\begin{longtable}{@{}l L{2.1cm} L{6.6cm} L{2.4cm} c@{}}
+\caption{Ma trận truy vết yêu cầu -- kiểm thử}\label{tab:truy-vet}\\
+\toprule
+\hdr \thead{AC} & \thead{Yêu cầu} & \thead{Test tự động} & \thead{Màn hình} & \thead{Kết quả}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{AC} & \thead{Yêu cầu} & \thead{Test tự động} & \thead{Màn hình} & \thead{Kết quả}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AC-01 & F01, F02 & \texttt{test\_\allowbreak{}ac01\_\allowbreak{}kitchen\_\allowbreak{}list\_\allowbreak{}in\_\allowbreak{}confirmation\_\allowbreak{}order} & Hình~\ref{fig:bep} & \ok\\
+AC-02 & F02, F11 & \texttt{test\_\allowbreak{}ac02\_\allowbreak{}start\_\allowbreak{}deducts\_\allowbreak{}effective\_\allowbreak{}version\_\allowbreak{}done\_\allowbreak{}adds\_\allowbreak{}nothing} & Hình~\ref{fig:bep} & \ok\\
+AC-03 & F03 & \texttt{test\_\allowbreak{}ac03\_\allowbreak{}cancel\_\allowbreak{}before\_\allowbreak{}start\_\allowbreak{}no\_\allowbreak{}stock\_\allowbreak{}txn} & Hình~\ref{fig:bep} & \ok\\
+AC-04 & F03 & \texttt{test\_\allowbreak{}ac04\_\allowbreak{}cancel\_\allowbreak{}after\_\allowbreak{}start\_\allowbreak{}needs\_\allowbreak{}chef\_\allowbreak{}and\_\allowbreak{}moves\_\allowbreak{}to\_\allowbreak{}waste} & Hình~\ref{fig:bep} & \ok\\
+AC-05 & F03 & \texttt{test\_\allowbreak{}ac05\_\allowbreak{}prep\_\allowbreak{}loss\_\allowbreak{}issue\_\allowbreak{}quantity} & Hình~\ref{fig:mon-nguong} & \ok\\
+AC-06 & F05 & \texttt{test\_\allowbreak{}ac06\_\allowbreak{}receipt\_\allowbreak{}received\_\allowbreak{}increases\_\allowbreak{}kho\_\allowbreak{}and\_\allowbreak{}updates\_\allowbreak{}cost} & Hình~\ref{fig:thu-kho} & \ok\\
+AC-07 & F06 & \texttt{test\_\allowbreak{}ac07\_\allowbreak{}unsigned\_\allowbreak{}handover\_\allowbreak{}does\_\allowbreak{}not\_\allowbreak{}move\_\allowbreak{}stock\_\allowbreak{}...} & Hình~\ref{fig:can-mu} & \ok\\
+AC-08 & F07 & \texttt{test\_\allowbreak{}ac08\_\allowbreak{}blind\_\allowbreak{}return\_\allowbreak{}and\_\allowbreak{}count\_\allowbreak{}screens} & Hình~\ref{fig:can-mu} & \ok\\
+AC-09 & F07 & \texttt{test\_\allowbreak{}ac09\_\allowbreak{}count\_\allowbreak{}adjustment\_\allowbreak{}vs\_\allowbreak{}pending\_\allowbreak{}variance} & -- & \ok\\
+AC-10 & F08 & \texttt{test\_\allowbreak{}ac10\_\allowbreak{}49\_\allowbreak{}or\_\allowbreak{}51\_\allowbreak{}portions\_\allowbreak{}within\_\allowbreak{}threshold}, \texttt{test\_\allowbreak{}ac10\_\allowbreak{}51\_\allowbreak{}...} & Hình~\ref{fig:mon-nguong} & \ok\\
+AC-11 & F06, F08 & \texttt{test\_\allowbreak{}ac11\_\allowbreak{}one\_\allowbreak{}kg\_\allowbreak{}five\_\allowbreak{}bowls\_\allowbreak{}returned\_\allowbreak{}zero}, \texttt{test\_\allowbreak{}ac11\_\allowbreak{}reweigh\_\allowbreak{}corrected\_\allowbreak{}...} & Hình~\ref{fig:dieu-tra} & \ok\\
+AC-12 & F04, F01 & \texttt{test\_\allowbreak{}ac12\_\allowbreak{}ingredient\_\allowbreak{}out\_\allowbreak{}locks\_\allowbreak{}dishes\_\allowbreak{}...} & Hình~\ref{fig:dat-mon} & \ok\\
+AC-13 & F09 & \texttt{test\_\allowbreak{}ac13\_\allowbreak{}receipt\_\allowbreak{}error\_\allowbreak{}conclusion\_\allowbreak{}is\_\allowbreak{}linked\_\allowbreak{}adjustment\_\allowbreak{}...} & Hình~\ref{fig:dieu-tra} & \ok\\
+AC-14 & F04 & \texttt{test\_\allowbreak{}ac14\_\allowbreak{}dish\_\allowbreak{}out\_\allowbreak{}only\_\allowbreak{}locks\_\allowbreak{}sale} & Hình~\ref{fig:bep} & \ok\\
+AC-15 & F08 & \texttt{test\_\allowbreak{}ac15\_\allowbreak{}small\_\allowbreak{}same\_\allowbreak{}direction\_\allowbreak{}shortage\_\allowbreak{}three\_\allowbreak{}shifts\_\allowbreak{}trend} & Hình~\ref{fig:tong-quan} & \ok\\
+AC-16 & F10 & \texttt{test\_\allowbreak{}ac16\_\allowbreak{}avt\_\allowbreak{}report\_\allowbreak{}units\_\allowbreak{}money\_\allowbreak{}sorting\_\allowbreak{}filters\_\allowbreak{}excel} & Hình~\ref{fig:avt} & \ok\\
+AC-17 & F12 & \texttt{test\_\allowbreak{}ac17\_\allowbreak{}permissions} & -- & \ok\\
+AC-18 & F12 & \texttt{test\_\allowbreak{}ac18\_\allowbreak{}who\_\allowbreak{}created\_\allowbreak{}changed\_\allowbreak{}approved\_\allowbreak{}cancelled} & Hình~\ref{fig:so-kho} & \ok\\
+\midrule
+NFR & Toàn vẹn & \texttt{test\_\allowbreak{}append\_\allowbreak{}only\_\allowbreak{}tables\_\allowbreak{}reject\_\allowbreak{}update\_\allowbreak{}and\_\allowbreak{}delete} (2 bảng), \texttt{test\_\allowbreak{}concurrent\_\allowbreak{}starts\_\allowbreak{}keep\_\allowbreak{}book\_\allowbreak{}consistent} & Hình~\ref{fig:so-kho} & \ok\\
+CR-02 & ``Đã bưng'' & \texttt{test\_\allowbreak{}served\_\allowbreak{}flow} & Hình~\ref{fig:bep} & \ok\\
+\end{longtable}
+}
+
+\textbf{Mức độ đáp ứng nghiệp vụ.} Cả 7 yêu cầu nghiệp vụ BR1--BR7 đều được đáp ứng (Bảng~\ref{tab:dap-ung}).
+
+\begin{table}[H]
+\centering\small
+\caption{Mức độ đáp ứng yêu cầu nghiệp vụ}
+\label{tab:dap-ung}
+\begin{tabularx}{\textwidth}{@{}l Y L{4.4cm}@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Cách hệ thống đáp ứng} & \thead{Minh chứng}\\
+\midrule
+BR1 & Trừ kho khi món chuyển Đang chế biến, theo phiên bản công thức lúc đó & AC-02, AC-05\\
+BR2 & Thủ kho cân xuất, bếp trưởng cân lại không thấy số; cân trả và kiểm kê mù & AC-07, AC-08; Hình~\ref{fig:can-mu}\\
+BR3 & Chênh lệch quy ra gam và tiền theo đơn giá nhập gần nhất, gắn với ca và người ký & AC-11, AC-16; Hình~\ref{fig:dieu-tra}\\
+BR4 & Ngưỡng hai tầng theo \% và theo mức tuyệt đối; hạn xử lý 48 giờ; cảnh báo xu hướng & AC-10, AC-15\\
+BR5 & Báo hết nguyên liệu khóa món tức thời, phục vụ nhận báo & AC-12\\
+BR6 & Sổ kho, nhật ký chỉ ghi thêm (trigger CSDL); sửa sai bằng giao dịch đảo & Test toàn vẹn; Hình~\ref{fig:so-kho}\\
+BR7 & Phân quyền ở máy chủ; người ký nhận không tự kết luận phiếu của ca mình; kiêm nhiệm bị đánh dấu & AC-17\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Nghiệm thu}
+\label{sec:nghiem-thu}
+
+Buổi nghiệm thu nội bộ chạy kịch bản trình diễn trong \texttt{docs/DEMO.md} trên bản Docker: (1) bức tranh 30 ngày; (2) kịch bản ``1\,kg bò, mới 5 đĩa đã hết''; (3) báo hết nguyên liệu; (4) định mức, ngưỡng, báo cáo; (5) kiểm soát và truy vết; (6) hạn xử lý phiếu.
+
+\begin{table}[H]
+\centering\small
+\caption{Tóm tắt biên bản nghiệm thu}
+\label{tab:bien-ban}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm} Y@{}}
+\toprule
+\hdr \thead{Mục} & \thead{Kết quả}\\
+\midrule
+Tiêu chí nghiệm thu & 18/18 AC đạt; 24/24 test tự động đạt\\
+Kịch bản 1\,kg bò & Phát hiện thiếu 900\,g, khoảng 225.000\,đ; phiếu điều tra gắn đúng ca và bếp trưởng đã ký\\
+Lỗi tồn đọng & Không có lỗi nghiêm trọng hay trung bình; 2 lỗi nhẹ ghi vào hạn chế\\
+Triển khai & Chạy được trên máy mới theo README (khoảng 5 phút build, 3 phút nạp dữ liệu mẫu)\\
+Kết luận & \textbf{Chấp nhận} sản phẩm; các mục ở Mục~\ref{sec:han-che} chuyển sang giai đoạn sau\\
+Ký & Nhà tài trợ: \makebox[3.5cm]{\dotfill}\qquad Quản lý dự án: Nguyễn Thành Công\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hạn chế}
+\label{sec:han-che}
+
+\begin{itemize}
+\item \textbf{Chưa làm các mục ``Nên có'' và ``Để sau'' của bản mô tả v1.5}, ví dụ đặt hàng nhà cung cấp theo tồn tối thiểu. Đây là quyết định về phạm vi (Bảng~\ref{tab:ngoai-pham-vi}), không phải lỗi.
+\item \textbf{Số cân nhập bằng tay}, chưa kết nối cân điện tử (CR-06 bị từ chối). Việc nhập tay vẫn có thể sai sót, dù cơ chế cân lại độc lập giúp giảm sai sót.
+\item \textbf{Cập nhật tức thời chạy trong một tiến trình}, nên API chỉ chạy được một worker. Muốn mở rộng phải chuyển sang Postgres LISTEN/NOTIFY.
+\item \textbf{Chưa kết nối với hệ thống quầy (Dự án 2).} Hai hệ thống chưa dùng chung danh mục bàn và đơn.
+\item \textbf{Chưa thử với dữ liệu thật của quán} trong nhiều tuần. Ngưỡng hai tầng mới đặt theo giả định (nhóm A 2,5\% và 5\%; nhóm C 10\% và 20\%) và cần hiệu chỉnh.
+\item \textbf{Lỗi nhẹ còn lại:} món ``Bò tái chanh'' chưa có ảnh (hiện ô trống, Hình~\ref{fig:dat-mon}); một số nhãn trên thẻ tổng quan bị xuống dòng khi cửa sổ hẹp (Hình~\ref{fig:tong-quan}).
+\item \textbf{Bảo mật cho bản demo:} PIN demo chung 00000 và khóa bí mật trong tệp cấu hình chỉ dùng để trình diễn; phải đổi trước khi dùng thật.
+\end{itemize}

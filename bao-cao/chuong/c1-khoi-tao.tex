@@ -1,0 +1,81 @@
+\chapter{Khởi tạo dự án}
+\label{ch:khoi-tao}
+
+\section{Bài toán}
+
+Nhà hàng trong dự án là một quán bia hơi cỡ vừa, có khoảng 30 bàn. Quán mở hai ca mỗi ngày: ca sáng từ 06:00 đến 14:00, ca chiều từ 14:00 đến 22:00. Bia hơi do quầy quản lý (thuộc Dự án~2). Bếp làm các món nhắm như bò xào, bò tái chanh, gà rang, tôm xào tỏi, rau muống xào tỏi, cơm rang bò. Hàng tươi (thịt, hải sản, rau) chiếm phần lớn giá vốn và cũng dễ thất thoát nhất.
+
+Khảo sát cho thấy quán đang có các vấn đề sau:
+\begin{itemize}
+\item \textbf{Không biết nguyên liệu đi đâu.} Ví dụ, bếp nhận 1\,kg thịt bò, mỗi đĩa bò xào dùng 20\,g, tức đủ cho khoảng 50 đĩa. Nếu mới bán 5 đĩa mà bếp đã báo hết bò thì 900\,g (khoảng 225.000\,đ) không rõ đi đâu. Hiện quán không có cách nào phát hiện việc này.
+\item \textbf{Số liệu phụ thuộc lời khai.} Muốn biết còn bao nhiêu hàng, quán phải hỏi bếp. Người giao hàng và người nhận hàng là cùng một người, nên không có kiểm tra chéo.
+\item \textbf{Không quy được trách nhiệm.} Khi thiếu hàng, quán không biết thiếu trong ca nào, ai đã ký nhận, nguyên nhân là nhập sai, sơ chế hỏng hay định lượng sai.
+\item \textbf{Phản ứng chậm khi hết hàng.} Phục vụ vẫn nhận món đã hết, khách phải chờ rồi mới được báo đổi món.
+\end{itemize}
+
+\section{Mục tiêu}
+
+\textbf{Mục tiêu tổng quát:} xây dựng một web app dùng chung cho phục vụ, bếp, thủ kho và quản lý của quán bia hơi. Hệ thống phải cho biết chính xác mỗi nguyên liệu đi đâu, phát hiện chênh lệch, gắn chênh lệch với ca và người chịu trách nhiệm, và buộc quản lý giải trình.
+
+Các mục tiêu cụ thể được viết theo tiêu chí SMART (Bảng~\ref{tab:muc-tieu}).
+
+\begin{table}[H]
+\centering\small
+\caption{Mục tiêu cụ thể của dự án}
+\label{tab:muc-tieu}
+\begin{tabularx}{\textwidth}{@{}l Y L{4.2cm}@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Mục tiêu} & \thead{Thước đo}\\
+\midrule
+MT1 & Tự động trừ kho theo công thức khi món chuyển sang Đang chế biến & 100\% món có công thức được trừ, kiểm bằng AC-02\\
+MT2 & Có số thực tế độc lập với lời khai của bếp: bàn giao có ký nhận, cân trả và kiểm kê mù & AC-06 đến AC-09 đạt\\
+MT3 & Phát hiện chênh lệch vượt ngưỡng, tự mở phiếu điều tra gắn với ca và bếp trưởng & Kịch bản 1\,kg bò (AC-11) phát hiện đúng 900\,g, khoảng 225.000\,đ\\
+MT4 & Phản ứng tức thời khi hết nguyên liệu hoặc hết món & Món bị khóa, phục vụ nhận báo ngay (AC-12, AC-14)\\
+MT5 & Lưu vết không sửa được: sổ kho và nhật ký chỉ ghi thêm & CSDL chặn UPDATE/DELETE, có test\\
+MT6 & Hoàn thành trong \TongNgay{} ngày làm việc, trong ngân sách \DuongCoSo\dong{} & Nộp báo cáo trước 17/01/2027, CPI $\ge 0{,}9$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tính khả thi}
+
+\begin{itemize}
+\item \textbf{Kỹ thuật:} nhóm dùng công nghệ phổ biến, mã nguồn mở, có tài liệu đầy đủ: React và TypeScript cho giao diện, FastAPI (Python) cho máy chủ, PostgreSQL cho cơ sở dữ liệu, Docker để chạy toàn bộ hệ thống bằng một lệnh~\cite{react,fastapi,postgres}. Phần khó nhất là sổ kho chỉ ghi thêm và việc nhiều người ghi kho cùng lúc. PostgreSQL xử lý được cả hai bằng trigger và khóa dòng.
+\item \textbf{Kinh tế:} toàn bộ phần mềm miễn phí. Chi phí chủ yếu là công của nhóm, ước tính \UocLuong\dong{} (Chương~\ref{ch:chi-phi}). Phía quán chỉ cần máy tính bảng và một máy tính, phần lớn quán đã có sẵn. Thất thoát được phát hiện trong kịch bản mẫu là 225.000\,đ cho một ca với một loại nguyên liệu, nên chi phí đầu tư có thể thu hồi nhanh.
+\item \textbf{Vận hành:} màn hình cho từng vai trò làm theo đúng công việc hằng ngày (nhận đơn, nấu, bàn giao, cân trả). Nút bấm to, chữ lớn để dùng được trong bếp. Nhân viên đăng nhập bằng PIN 5 số trên máy tính bảng dùng chung.
+\item \textbf{Tiến độ:} sơ đồ mạng cho thời gian dự kiến là \TongNgay{} ngày làm việc. Hạn nộp còn dư khoảng 4 ngày. Xác suất xong trước hạn theo PERT là \XacSuatHan\% (Mục~\ref{sec:pert}).
+\end{itemize}
+
+\section{Các bên liên quan}
+
+Các bên liên quan chính gồm: chủ quán (nhà tài trợ, người nhận sản phẩm), quản lý nhà hàng, bếp trưởng ca, nhân viên bếp, thủ kho, nhân viên phục vụ, nhóm dự án và giảng viên học phần. Ngoài ra có nhóm làm Dự án~2 (quản lý quầy), là bên cần thống nhất ranh giới phạm vi. Phân tích chi tiết, gồm mức quyền lực, mức quan tâm và chiến lược tương tác, nằm ở Chương~\ref{ch:truyen-thong}.
+
+\section{Project Charter}
+
+\begin{table}[H]
+\centering\small
+\caption{Project Charter}
+\label{tab:charter}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}
+\toprule
+\hdr \multicolumn{2}{@{}l}{\thead{PROJECT CHARTER}}\\
+\midrule
+Tên dự án & \TenDuAn{} (Dự án 1, học phần \HocPhan)\\
+Nhà tài trợ & Chủ quán bia hơi (vai trò giả lập); giảng viên học phần là người duyệt kết quả\\
+Quản lý dự án & Nguyễn Thành Công\\
+Thời gian & \NgayBatDau{} đến \NgayKetThucKH{} (\TongNgay{} ngày làm việc); hạn nộp báo cáo 17/01/2027\\
+Ngân sách & Đường cơ sở \DuongCoSo\dong{} (gồm \TyLeDuPhong\% dự phòng rủi ro); ngân sách được duyệt \NganSach\dong{} (thêm \TyLeQuanLy\% dự phòng quản lý)\\
+Mục đích & Kiểm soát thất thoát nguyên liệu ở bếp bằng phương pháp AvT, phân tách nhiệm vụ và buộc giải trình\\
+Mục tiêu & MT1 đến MT6 (Bảng~\ref{tab:muc-tieu})\\
+Phạm vi chính & Đặt món, danh sách món của bếp, trừ kho theo công thức, nhập hàng, bàn giao có ký nhận, cân trả và kiểm kê mù, tính chênh lệch hai tầng ngưỡng, phiếu điều tra, báo cáo AvT, phân quyền, nhật ký\\
+Ngoài phạm vi & Quản lý quầy bia (Dự án 2), thanh toán, kế toán, kết nối cân điện tử, ứng dụng di động riêng\\
+Sản phẩm bàn giao & Web app chạy bằng Docker, mã nguồn, dữ liệu mẫu, bộ kiểm thử theo AC, tài liệu thiết kế, hướng dẫn, báo cáo PDF\\
+Mốc chính & Duyệt yêu cầu (02/10/2026); xong backend (20/11/2026); nghiệm thu nội bộ (23/12/2026); nộp báo cáo (trước 17/01/2027)\\
+Giả định & Quán có máy tính bảng và mạng nội bộ; nhân viên làm theo quy trình cân, ký; mỗi thành viên làm khoảng 20 giờ/tuần\\
+Ràng buộc & Ba thành viên, làm song song với các học phần khác; hạn nộp cố định; chỉ dùng phần mềm miễn phí\\
+Rủi ro cấp cao & Hiểu sai nghiệp vụ, trễ tiến độ do lịch học, lỗi ghi kho đồng thời, thay đổi yêu cầu giao diện (Chương~\ref{ch:rui-ro})\\
+Tiêu chí thành công & Đạt 18/18 tiêu chí nghiệm thu; chạy được bằng một lệnh Docker; nộp đúng hạn; CPI $\ge 0{,}9$\\
+Phê duyệt & Nhà tài trợ: \makebox[3.5cm]{\dotfill}\quad Quản lý dự án: Nguyễn Thành Công\quad Ngày: 11/09/2026\\
+\bottomrule
+\end{tabularx}
+\end{table}

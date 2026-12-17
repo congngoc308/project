@@ -1,0 +1,81 @@
+\chapter{Kết quả kiểm thử tự động}
+\label{pl:test}
+
+Lệnh chạy, trên CSDL kiểm thử riêng (\texttt{docker compose up -d db-test}):
+\begin{verbatim}
+cd backend && .venv/Scripts/python -m pytest -rA
+\end{verbatim}
+Kết quả ngày \NgayDo, sau khi đổi thực đơn mẫu sang món nhắm bia hơi (CR-05):
+
+{\footnotesize
+\verbatiminput{sinh/pytest.txt}
+}
+
+Kiểm tra kiểu toàn bộ frontend bằng \texttt{npx tsc -b}: không có lỗi.
+
+\chapter{Hướng dẫn cài đặt và chạy}
+\label{pl:cai-dat}
+
+Cần cài Docker Desktop (hoặc Docker Engine và Docker Compose) và Git.
+\begin{verbatim}
+git clone <địa chỉ kho mã> QuanLyBep && cd QuanLyBep
+docker compose up -d --build              # web :5190, api :8010, db :5450
+docker compose exec api python -m seed.demo   # dữ liệu mẫu 30 ngày
+\end{verbatim}
+Mở \url{http://localhost:5190}, chạm vào tên nhân viên và nhập PIN \texttt{00000}. Quản lý có thể đăng nhập bằng mật khẩu \texttt{quanly} / \texttt{quanly123}.
+
+\begin{table}[H]
+\centering\small
+\caption{Tài khoản demo}
+\begin{tabularx}{\textwidth}{@{}L{3cm} Y@{}}
+\toprule
+\hdr \thead{Vai trò} & \thead{Người}\\
+\midrule
+Quản lý & Lê Minh Quân\\
+Thủ kho & Phạm Thị Thu, Đỗ Văn Khải, Lý Văn Sơn\\
+Bếp trưởng ca & Nguyễn Văn Bình, Trần Đức Hùng\\
+Nhân viên bếp & Hoàng Văn Nam, Vũ Thị Lan, Bùi Quốc Tuấn\\
+Phục vụ & Đặng Thu Trang, Ngô Minh Khoa\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kịch bản trình diễn từng bước nằm trong \texttt{docs/DEMO.md}. Màn \emph{Đồng hồ demo} của quản lý dùng để tua giờ, ví dụ tới cuối ca hoặc thêm 48 giờ để phiếu điều tra quá hạn.
+
+\chapter{Mẫu báo cáo tình trạng hai tuần}
+\label{pl:mau-bao-cao}
+
+\begin{table}[H]
+\centering\small
+\caption{Báo cáo tình trạng, kỳ tuần 14--15 (gửi ngày \NgayDo)}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}
+\toprule
+\hdr \thead{Mục} & \thead{Nội dung}\\
+\midrule
+Trạng thái chung & \colorbox{vang!50}{VÀNG}: tiến độ tốt, chi phí vượt nhẹ trong dự phòng\\
+Mốc & M1--M7 đã đạt; M8 (nộp báo cáo) dự kiến 08/01/2027, hạn 17/01/2027\\
+Chỉ số & SPI = \SPI; CPI = \CPI; EAC = \EACa{} triệu đồng; đã xong \PhanTramXong\% khối lượng\\
+Việc đã xong kỳ này & Nghiệm thu nội bộ; đổi bối cảnh dữ liệu mẫu sang bia hơi (CR-05); chụp lại ảnh minh chứng\\
+Việc kỳ tới & Hoàn thiện báo cáo PDF; rà soát chéo; nộp bài\\
+Rủi ro hàng đầu & R10 trùng lịch thi cuối kỳ (mở); R05 tập trung nguồn lực (theo dõi)\\
+Thay đổi & CR-05 đã duyệt; không có CR đang chờ\\
+Cần nhà tài trợ quyết & Không\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Bảng ký hiệu thành viên}
+
+\begin{table}[H]
+\centering\small
+\caption{Mã thành viên dùng trong các bảng}
+\begin{tabular}{@{}c l l l@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Họ và tên} & \thead{MSSV} & \thead{Vai trò chính}\\
+\midrule
+C & Nguyễn Thành Công & 20227089 & Quản lý dự án, backend\\
+V & Vương Đình Hiếu & 20227115 & Giao diện\\
+T & Trần Trung Hiếu & 20227113 & Nghiệp vụ, kiểm thử\\
+\bottomrule
+\end{tabular}
+\end{table}
