@@ -1,0 +1,110 @@
+\chapter{Quản lý rủi ro}
+\label{ch:rui-ro}
+
+Rủi ro được quản lý theo quy trình của ISO 31000~\cite{iso31000} và PMBOK: nhận diện, phân tích định tính, lập kế hoạch ứng phó, rồi theo dõi. Sổ đăng ký rủi ro được rà soát trong mỗi buổi họp tuần.
+
+\section{Nhận diện rủi ro}
+
+Nhóm nhận diện rủi ro bằng ba cách: động não theo từng gói công việc của WBS, rà các giả định và ràng buộc trong Project Charter, và tham khảo danh mục rủi ro thường gặp ở dự án phần mềm~\cite{schwalbe}. Rủi ro được chia theo bốn nhóm: kỹ thuật, nghiệp vụ và yêu cầu, quản lý dự án, bên ngoài.
+
+\section{Phân tích và đánh giá}
+
+Mỗi rủi ro được chấm \textbf{xác suất} P và \textbf{tác động} I theo thang 1--5 (Bảng~\ref{tab:thang}). Điểm rủi ro bằng $P \times I$. Rủi ro có điểm từ 12 trở lên là \emph{cao} và phải có kế hoạch ứng phó chủ động. Điểm từ 6 đến 11 là \emph{trung bình}, cần theo dõi và có kế hoạch dự phòng. Điểm dưới 6 là \emph{thấp}, chỉ cần chấp nhận và theo dõi.
+
+\begin{table}[H]
+\centering\small
+\caption{Thang đánh giá xác suất và tác động}
+\label{tab:thang}
+\begin{tabularx}{\textwidth}{@{}c L{3.4cm} Y@{}}
+\toprule
+\hdr \thead{Mức} & \thead{Xác suất} & \thead{Tác động}\\
+\midrule
+1 & Dưới 10\% & Trễ dưới 1 ngày hoặc vượt chi phí dưới 1\%\\
+2 & 10--30\% & Trễ 1--3 ngày, vượt chi phí 1--3\%\\
+3 & 30--50\% & Trễ 3--5 ngày, vượt chi phí 3--5\%, một AC phải làm lại\\
+4 & 50--70\% & Trễ 5--10 ngày, vượt chi phí 5--10\%, nhiều AC không đạt\\
+5 & Trên 70\% & Trễ quá hạn nộp, hoặc sản phẩm sai số liệu kho, tiền\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Sổ đăng ký rủi ro}
+
+{\small
+\begin{longtable}{@{}l L{3.8cm} c c c L{5.3cm} c@{}}
+\caption{Sổ đăng ký rủi ro}\label{tab:so-rui-ro}\\
+\toprule
+\hdr \thead{Mã} & \thead{Rủi ro (nguyên nhân $\to$ hậu quả)} & \thead{P} & \thead{I} & \thead{Điểm} & \thead{Chiến lược, kế hoạch ứng phó} & \thead{Chủ}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{Rủi ro (nguyên nhân $\to$ hậu quả)} & \thead{P} & \thead{I} & \thead{Điểm} & \thead{Chiến lược, kế hoạch ứng phó} & \thead{Chủ}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{7}{@{}l}{\textit{Nghiệp vụ và yêu cầu}}\\
+R01 & Hiểu sai quy trình bếp bia hơi (giao ca, sơ chế) $\to$ công thức chênh lệch sai, phải làm lại & 3 & 5 & \textbf{15} & \emph{Giảm thiểu:} khảo sát tại quán hai buổi; viết AC bằng ví dụ số (1\,kg bò); chủ quán duyệt đặc tả & T\\
+R02 & Chủ quán đổi ý về giao diện sau khi thử $\to$ phải làm lại màn hình & 4 & 3 & \textbf{12} & \emph{Giảm thiểu:} prototype sớm; mọi thay đổi đi qua CR; dự phòng 10\% ngân sách & V\\
+R03 & Người dùng ngại cân và ký mỗi ca $\to$ hệ thống không được dùng thật & 3 & 4 & \textbf{12} & \emph{Giảm thiểu:} đăng nhập PIN, gõ đủ 5 số là vào; cân lại không thấy số của thủ kho nên không thể ``đếm cho khớp''; mời bếp trưởng thử sớm & T\\
+R04 & Ranh giới với Dự án 2 (quầy) không rõ $\to$ trùng hoặc thiếu chức năng & 2 & 2 & 4 & \emph{Tránh:} thống nhất ở tuần 2: bia thuộc quầy, bếp chỉ làm món nhắm & C\\
+\multicolumn{7}{@{}l}{\textit{Kỹ thuật}}\\
+R05 & Một người giữ toàn bộ backend trên đường găng $\to$ người đó ốm hoặc bận thi thì cả dự án trễ & 3 & 4 & \textbf{12} & \emph{Giảm thiểu:} tài liệu quy ước và bất biến; T viết test nên hiểu API; V có dự trữ 8 ngày, có thể hỗ trợ & C\\
+R06 & Ghi kho đồng thời gây sai tồn $\to$ số liệu chênh lệch sai & 3 & 5 & \textbf{15} & \emph{Giảm thiểu:} mọi ghi tồn qua một dịch vụ; khóa dòng theo thứ tự cố định; test ghi đồng thời & C\\
+R07 & Dữ liệu sổ kho bị sửa tay $\to$ mất dấu vết & 2 & 5 & 10 & \emph{Tránh:} trigger CSDL chặn UPDATE/DELETE; sửa sai bằng giao dịch đảo & C\\
+R08 & Cập nhật tức thời (SSE) không ổn định trên mạng quán $\to$ bếp không thấy món mới & 2 & 4 & 8 & \emph{Giảm thiểu:} màn bếp tự tải lại mỗi 30 giây làm dự phòng & V\\
+R09 & Môi trường mỗi máy khác nhau $\to$ mất thời gian cài đặt khi demo & 3 & 2 & 6 & \emph{Giảm thiểu:} đóng gói Docker; README từng bước, có mục sự cố thường gặp & C\\
+\multicolumn{7}{@{}l}{\textit{Quản lý dự án}}\\
+R10 & Trùng lịch thi, lịch học $\to$ trễ hoạt động găng & 4 & 3 & \textbf{12} & \emph{Giảm thiểu:} lịch biểu đã tính 4 giờ/ngày; dồn việc găng tránh tuần thi; dư 4 ngày trước hạn & C\\
+R11 & Ước lượng thời gian thiếu cho phần kiểm soát (I) $\to$ trễ & 3 & 3 & 9 & \emph{Chấp nhận chủ động:} ước lượng PERT có bi quan; dùng dự trữ và dự phòng & C\\
+R12 & Phình phạm vi (thêm chức năng ``Nên có'') $\to$ vượt chi phí & 3 & 3 & 9 & \emph{Tránh:} chỉ nhận thay đổi qua CR; ghi các mục ``Nên có'' vào hạn chế & C\\
+\multicolumn{7}{@{}l}{\textit{Bên ngoài}}\\
+R13 & Mất mã nguồn, hỏng máy $\to$ mất công & 1 & 5 & 5 & \emph{Chuyển giao:} lưu trên GitHub và Google Drive & C\\
+R14 & Ảnh món ăn vi phạm bản quyền $\to$ phải gỡ & 2 & 2 & 4 & \emph{Tránh:} chỉ dùng ảnh Wikimedia Commons có giấy phép CC, ghi công đầy đủ & V\\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05, font=\small]
+\foreach \p in {1,...,5} \foreach \i in {1,...,5} {
+  \pgfmathtruncatemacro\s{\p*\i}
+  \ifnum\s>11 \def\c{crit!45}\else\ifnum\s>5 \def\c{vang!45}\else\def\c{luc!30}\fi\fi
+  \fill[\c] (\i-1,\p-1) rectangle (\i,\p);
+  \draw[white, line width=1pt] (\i-1,\p-1) rectangle (\i,\p);
+}
+\foreach \k in {1,...,5} {\node at (\k-0.5,-0.3) {\k}; \node at (-0.3,\k-0.5) {\k};}
+\node at (2.5,-0.75) {Tác động (I)};
+\node[rotate=90] at (-0.8,2.5) {Xác suất (P)};
+% (I, P): vị trí ô
+\node[font=\scriptsize\bfseries, align=center] at (4.5,2.5) {R01\\R06};
+\node[font=\scriptsize\bfseries] at (2.5,3.5) {R02, R10};
+\node[font=\scriptsize\bfseries, align=center] at (3.5,2.5) {R03\\R05};
+\node[font=\scriptsize\bfseries] at (1.5,1.5) {R04, R14};
+\node[font=\scriptsize\bfseries] at (4.5,1.5) {R07};
+\node[font=\scriptsize\bfseries] at (3.5,1.5) {R08};
+\node[font=\scriptsize\bfseries] at (1.5,2.5) {R09};
+\node[font=\scriptsize\bfseries, align=center] at (2.5,2.5) {R11\\R12};
+\node[font=\scriptsize\bfseries] at (4.5,0.5) {R13};
+\begin{scope}[shift={(6.2,3.2)}]
+\fill[crit!45] (0,0) rectangle (0.4,0.4); \node[right] at (0.5,0.2) {Cao ($\ge 12$)};
+\fill[vang!45] (0,-0.6) rectangle (0.4,-0.2); \node[right] at (0.5,-0.4) {Trung bình (6--11)};
+\fill[luc!30] (0,-1.2) rectangle (0.4,-0.8); \node[right] at (0.5,-1.0) {Thấp ($< 6$)};
+\end{scope}
+\end{tikzpicture}
+\caption{Ma trận xác suất -- tác động}
+\label{fig:ma-tran-rui-ro}
+\end{figure}
+
+\section{Kế hoạch ứng phó cho các rủi ro cao}
+
+\begin{itemize}
+\item \textbf{R01 (hiểu sai nghiệp vụ) và R06 (sai tồn khi ghi đồng thời)} có điểm cao nhất (15), vì hậu quả là hệ thống đưa ra số liệu sai, đúng thứ mà hệ thống sinh ra để ngăn. Với R01, mọi công thức tính đều được viết kèm ví dụ số và chuyển thành test (AC-10, AC-11). Với R06, cách làm là thiết kế: chỉ một dịch vụ được ghi tồn, khóa theo thứ tự cố định để tránh tranh chấp khóa, và có test chạy song song nhiều lệnh bắt đầu nấu.
+\item \textbf{R02 (đổi ý về giao diện):} đã xảy ra ba lần (CR-01, CR-02, CR-04, Mục~\ref{sec:thay-doi}). Nhờ có dự phòng 10\% và quy trình CR, các thay đổi này không làm trễ mốc.
+\item \textbf{R05 (tập trung nguồn lực):} nhóm ghi các bất biến của hệ thống thành tài liệu ngắn (sổ kho chỉ ghi thêm, kiểm kê mù, giờ nghiệp vụ, phân quyền). Nhờ đó người khác có thể sửa mã mà không phá quy tắc.
+\item \textbf{R10 (trùng lịch thi):} các hoạt động găng H, I, K được xếp trước tuần thi giữa kỳ; phần viết báo cáo (P) có 4 ngày dư trước hạn nộp.
+\end{itemize}
+
+\section{Theo dõi rủi ro}
+
+Ở mỗi buổi họp tuần, nhóm chấm lại P và I cho từng rủi ro, đóng rủi ro đã qua và thêm rủi ro mới. Tại ngày đo \NgayDo: R01, R04, R06, R07, R09 và R11 đã đóng, vì các gói công việc liên quan đã xong và test đạt. R02 đã xảy ra và được xử lý bằng dự phòng. R10 vẫn mở, vì giai đoạn viết báo cáo trùng kỳ thi cuối kỳ. Nhóm thêm một rủi ro mới: \textbf{R15} --- đề bài yêu cầu bối cảnh ``nhà hàng bia hơi'' nhưng dữ liệu mẫu còn mang thực đơn quán ăn (P = 4, I = 2). Rủi ro này được xử lý bằng CR-05.

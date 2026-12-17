@@ -1,0 +1,211 @@
+\chapter{Quản lý phạm vi}
+\label{ch:pham-vi}
+
+Phạm vi được quản lý theo bốn bước: thu thập yêu cầu, xác định phạm vi, lập WBS, rồi xác nhận và kiểm soát phạm vi. Đường cơ sở phạm vi gồm bản đặc tả phạm vi (Mục~\ref{sec:pham-vi}), WBS (Mục~\ref{sec:wbs}) và WBS Dictionary (Mục~\ref{sec:wbs-dict}). Mọi thay đổi sau khi đường cơ sở được duyệt đều đi qua quy trình kiểm soát thay đổi ở Mục~\ref{sec:thay-doi}.
+
+\section{Thu thập yêu cầu}
+
+Nhóm thu thập yêu cầu bằng ba cách: (1) hai buổi quan sát và phỏng vấn tại một quán bia hơi, trong giờ cao điểm và lúc giao ca; (2) đọc bản mô tả nghiệp vụ ``Hệ thống quản lý vận hành bếp v1.5'' do nhóm viết sau khảo sát; (3) dựng prototype giao diện để người dùng góp ý. Yêu cầu được chia thành ba mức: yêu cầu nghiệp vụ, yêu cầu chức năng và yêu cầu phi chức năng.
+
+\subsection{Yêu cầu nghiệp vụ}
+
+\begin{table}[H]
+\centering\small
+\caption{Yêu cầu nghiệp vụ}
+\label{tab:yc-nghiep-vu}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Yêu cầu nghiệp vụ}\\
+\midrule
+BR1 & Biết lượng nguyên liệu lý thuyết đã dùng theo số món đã bán và công thức đang hiệu lực.\\
+BR2 & Có số liệu thực tế độc lập với lời khai của bếp: người giao và người nhận khác nhau, cân lại khi nhận, người đếm không thấy tồn trên sổ.\\
+BR3 & Quy chênh lệch ra gam và tiền, gắn với ca và bếp trưởng đã ký nhận.\\
+BR4 & Lệch nhỏ chỉ ghi nhận, lệch lớn bắt buộc giải trình trong một thời hạn.\\
+BR5 & Khi hết nguyên liệu, món liên quan bị khóa bán ngay, phục vụ được báo.\\
+BR6 & Không ai sửa hay xóa được dấu vết; sửa sai bằng giao dịch đảo có liên kết.\\
+BR7 & Mỗi vai trò chỉ làm được việc của mình; người ký nhận không được tự kết luận phiếu điều tra của ca mình.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Yêu cầu chức năng}
+
+Yêu cầu chức năng được nhóm theo vai trò. Mỗi yêu cầu gắn với các tiêu chí nghiệm thu AC ở Bảng~\ref{tab:ac}.
+
+\begin{table}[H]
+\centering\small
+\caption{Yêu cầu chức năng}
+\label{tab:yc-chuc-nang}
+\begin{tabularx}{\textwidth}{@{}l L{2.2cm} Y l@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Vai trò} & \thead{Chức năng} & \thead{AC}\\
+\midrule
+F01 & Phục vụ & Chọn bàn, gửi món cho bếp, nhận báo món xong và món hết, bấm ``Đã bưng'' & 01, 12\\
+F02 & Bếp & Danh sách món theo thứ tự xác nhận; Bắt đầu nấu (trừ kho), Xong & 01, 02\\
+F03 & Bếp trưởng & Xác nhận hủy hoặc làm lại món đang nấu; duyệt hao hụt & 03, 04, 05\\
+F04 & Bếp, bếp trưởng & Báo hết nguyên liệu, báo hết món, mở bán lại & 12, 14\\
+F05 & Thủ kho & Nhập hàng, cập nhật đơn giá & 06\\
+F06 & Thủ kho, bếp trưởng & Bàn giao đầu ca và bổ sung; bếp trưởng cân lại, ký bằng PIN & 07, 11\\
+F07 & Thủ kho & Cân trả cuối ca, kiểm kê định kỳ và đột xuất, đều ở chế độ mù & 08, 09\\
+F08 & Hệ thống & Tính chênh lệch, ngưỡng hai tầng, mở phiếu điều tra, cảnh báo xu hướng & 10, 11, 15\\
+F09 & Quản lý & Xử lý phiếu điều tra: gợi ý nguyên nhân, phân bổ, kết luận, tất toán & 13\\
+F10 & Quản lý & Báo cáo AvT theo nguyên liệu, ca, kỳ; xuất Excel & 16\\
+F11 & Quản lý & Món và công thức có phiên bản; ngưỡng; người dùng; đồng hồ demo & 02, 17\\
+F12 & Hệ thống & Phân quyền ở máy chủ; nhật ký ai tạo, sửa, duyệt, hủy & 17, 18\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Yêu cầu phi chức năng}
+
+\begin{itemize}
+\item \textbf{Toàn vẹn:} bảng sổ kho và nhật ký chỉ ghi thêm, trigger CSDL chặn UPDATE/DELETE; ghi kho đồng thời không làm sai tồn.
+\item \textbf{Hiệu năng:} món mới hiện ở bếp trong vòng 2 giây sau khi phục vụ gửi (đẩy qua Server-Sent Events).
+\item \textbf{Dễ dùng trong bếp:} ô bấm tối thiểu 44\,px, chữ nhỏ nhất 14\,px, tương phản chữ tối thiểu 7:1 (mức AAA của WCAG~\cite{wcag}).
+\item \textbf{Bảo mật:} PIN và mật khẩu băm bằng bcrypt; nhập sai PIN 5 lần bị khóa 5 phút; phiên đăng nhập bằng cookie HttpOnly.
+\item \textbf{Triển khai:} chạy toàn bộ bằng \texttt{docker compose up}, tự tạo bảng khi khởi động.
+\end{itemize}
+
+\section{Phạm vi sản phẩm và phạm vi dự án}
+\label{sec:pham-vi}
+
+\textbf{Phạm vi sản phẩm} là các chức năng F01 đến F12 cùng các yêu cầu phi chức năng ở trên. Hệ thống phục vụ bốn vai trò trên một web app. Phục vụ, bếp và thủ kho dùng máy tính bảng; quản lý dùng máy tính.
+
+\textbf{Phạm vi dự án} gồm mọi công việc để tạo ra sản phẩm và đóng dự án: khảo sát, đặc tả, thiết kế, lập trình, kiểm thử, đóng gói, nghiệm thu, viết báo cáo, cùng các công việc quản lý dự án (lập kế hoạch, giám sát, báo cáo tuần).
+
+\begin{table}[H]
+\centering\small
+\caption{Trong và ngoài phạm vi}
+\label{tab:ngoai-pham-vi}
+\begin{tabularx}{\textwidth}{@{}Y Y@{}}
+\toprule
+\hdr \thead{Trong phạm vi} & \thead{Ngoài phạm vi}\\
+\midrule
+Món nhắm do bếp làm, nguyên liệu nhóm A (hàng tươi) và nhóm C (gia vị, hàng khô) & Bia hơi, đồ uống đóng chai: thuộc Dự án 2 (quầy)\\
+Kho tổng và kho bếp, bàn giao giữa hai kho & Nhà cung cấp, công nợ, đặt hàng tự động\\
+Hai ca cố định mỗi ngày & Chấm công, tính lương\\
+Nhập số cân bằng tay & Kết nối trực tiếp cân điện tử\\
+Web app trên máy tính bảng và máy tính & Ứng dụng di động riêng, chạy khi mất mạng\\
+Báo cáo AvT, xuất Excel & Thanh toán, hóa đơn, kế toán\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Sản phẩm bàn giao}
+
+\begin{table}[H]
+\centering\small
+\caption{Sản phẩm bàn giao}
+\label{tab:ban-giao}
+\begin{tabularx}{\textwidth}{@{}l Y l l@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Sản phẩm} & \thead{WBS} & \thead{Hạn}\\
+\midrule
+D1 & Project Charter, kế hoạch quản lý dự án (WBS, tiến độ, chi phí, rủi ro, RACI) & 1.1 & 25/09/2026\\
+D2 & Bản mô tả nghiệp vụ v1.5, danh sách 18 tiêu chí nghiệm thu & 1.2 & 02/10/2026\\
+D3 & Tài liệu thiết kế: use case, BFD, DFD, ERD, kiến trúc, sơ đồ luồng và trạng thái & 1.3.1 & 16/10/2026\\
+D4 & Thiết kế giao diện, prototype & 1.3.2 & 14/10/2026\\
+D5 & Mã nguồn backend (FastAPI, migration Alembic) & 1.4.1--1.4.3 & 20/11/2026\\
+D6 & Mã nguồn frontend (React) cho bốn vai trò & 1.4.4--1.4.5 & 04/12/2026\\
+D7 & Dữ liệu mẫu 30 ngày, đồng hồ demo & 1.4.6 & 27/11/2026\\
+D8 & Bộ kiểm thử tự động theo AC, biên bản kiểm thử & 1.5 & 16/12/2026\\
+D9 & Bản đóng gói Docker, README, kịch bản trình diễn & 1.6.1 & 21/12/2026\\
+D10 & Biên bản nghiệm thu & 1.6.2 & 23/12/2026\\
+D11 & Báo cáo dự án (PDF) & 1.7 & 04/01/2027\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cấu trúc phân rã công việc (WBS)}
+\label{sec:wbs}
+
+WBS được phân rã theo giai đoạn của vòng đời dự án. Mức thấp nhất là gói công việc, mỗi gói tương ứng với một hoạt động trong lịch biểu (mã A đến P ở Chương~\ref{ch:tien-do}). Mỗi gói có một người chịu trách nhiệm và một sản phẩm kiểm tra được. Công việc quản lý dự án diễn ra trong suốt dự án (họp tuần, báo cáo, cập nhật rủi ro) được tính vào giờ công của từng gói.
+
+\begin{figure}[H]
+\centering
+\begin{forest}
+for tree={
+  font=\small, draw=nhan, rounded corners=2pt, fill=white, align=left,
+  inner sep=3pt, l sep=6pt, s sep=3pt,
+  grow'=0, child anchor=west, parent anchor=south, anchor=west,
+  calign=first, edge path={\noexpand\path[draw,\forestoption{edge}] (!u.south west) +(7pt,0) |- (.child anchor)\forestoption{edge label};},
+  before typesetting nodes={if n=1{insert before={[,phantom]}}{}},
+  fit=band, before computing xy={l=18pt},
+}
+[{\bfseries 1. Hệ thống quản lý bếp nhà hàng bia hơi}, fill=nhan!12
+  [{\bfseries 1.1 Quản lý dự án}
+    [{1.1.1 Khởi tạo dự án, Project Charter (A)}]
+    [{1.1.2 Lập kế hoạch quản lý dự án (D)}]
+  ]
+  [{\bfseries 1.2 Yêu cầu}
+    [{1.2.1 Khảo sát nghiệp vụ bếp bia hơi (B)}]
+    [{1.2.2 Đặc tả yêu cầu, tiêu chí nghiệm thu (C)}]
+  ]
+  [{\bfseries 1.3 Thiết kế}
+    [{1.3.1 Phân tích, thiết kế hệ thống (E)}]
+    [{1.3.2 Thiết kế giao diện, prototype (F)}]
+  ]
+  [{\bfseries 1.4 Xây dựng}
+    [{1.4.1 CSDL, sổ kho chỉ ghi thêm (G)}]
+    [{1.4.2 Backend vận hành (H)}]
+    [{1.4.3 Backend kiểm soát, báo cáo AvT (I)}]
+    [{1.4.4 Giao diện vận hành (J)}]
+    [{1.4.5 Giao diện quản lý (K)}]
+    [{1.4.6 Dữ liệu mẫu, đồng hồ demo (L)}]
+  ]
+  [{\bfseries 1.5 Kiểm thử}
+    [{1.5.1 Kiểm thử theo AC, sửa lỗi (M)}]
+  ]
+  [{\bfseries 1.6 Triển khai, bàn giao}
+    [{1.6.1 Đóng gói Docker, tài liệu hướng dẫn (N)}]
+    [{1.6.2 Nghiệm thu, trình diễn (O)}]
+  ]
+  [{\bfseries 1.7 Kết thúc dự án}
+    [{1.7.1 Báo cáo tổng kết, đóng dự án (P)}]
+  ]
+]
+\end{forest}
+\caption{WBS của dự án}
+\label{fig:wbs}
+\end{figure}
+
+\section{WBS Dictionary}
+\label{sec:wbs-dict}
+
+Bảng~\ref{tab:wbs-dict} mô tả từng gói công việc. Thời lượng tính theo ngày làm việc. Giờ công và chi phí lấy từ ước lượng ở Chương~\ref{ch:chi-phi}. Người chịu trách nhiệm ghi theo mã: C là Nguyễn Thành Công, V là Vương Đình Hiếu, T là Trần Trung Hiếu.
+
+{\small
+\begin{longtable}{@{}L{1.1cm} L{5.6cm} L{4.3cm} L{3.4cm}@{}}
+\caption{WBS Dictionary}\label{tab:wbs-dict}\\
+\toprule
+\hdr \thead{WBS} & \thead{Mô tả công việc, sản phẩm} & \thead{Tiêu chí chấp nhận} & \thead{Phụ trách, nguồn lực}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{WBS} & \thead{Mô tả công việc, sản phẩm} & \thead{Tiêu chí chấp nhận} & \thead{Phụ trách, nguồn lực}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1.1 & \textbf{Khởi tạo dự án.} Xác định bài toán, mục tiêu, các bên liên quan; viết Project Charter. \emph{Sản phẩm:} Charter đã ký. & Charter có đủ mục tiêu, phạm vi, ngân sách, mốc; nhà tài trợ ký duyệt & C; \TGA{} ngày, \GioA{} giờ, \CPHDA\dong\\
+1.1.2 & \textbf{Lập kế hoạch.} WBS, lịch biểu, ngân sách, kế hoạch chất lượng, truyền thông, rủi ro, RACI. \emph{Sản phẩm:} kế hoạch quản lý dự án (D1). & Các kế hoạch nhất quán với nhau; được cả nhóm thông qua & C; \TGD{} ngày, \GioD{} giờ, \CPHDD\dong\\
+1.2.1 & \textbf{Khảo sát nghiệp vụ.} Hai buổi quan sát và phỏng vấn tại quán; ghi lại quy trình nhận hàng, nấu, giao ca. \emph{Sản phẩm:} biên bản khảo sát. & Mô tả đủ quy trình của bốn vai trò; chủ quán xác nhận & T; \TGB{} ngày, \GioB{} giờ, \CPHDB\dong\\
+1.2.2 & \textbf{Đặc tả yêu cầu.} Viết bản mô tả v1.5 và 18 tiêu chí nghiệm thu. \emph{Sản phẩm:} D2. & Mỗi yêu cầu có ít nhất một AC đo được; chủ quán duyệt & T; \TGC{} ngày, \GioC{} giờ, \CPHDC\dong\\
+1.3.1 & \textbf{Thiết kế hệ thống.} Use case, BFD, DFD, ERD, kiến trúc, luồng, trạng thái. \emph{Sản phẩm:} D3. & ERD phủ hết F01--F12; được duyệt ở buổi rà soát thiết kế & C; \TGE{} ngày, \GioE{} giờ, \CPHDE\dong\\
+1.3.2 & \textbf{Thiết kế giao diện.} Màn hình theo vai trò, bảng màu, chữ, prototype. \emph{Sản phẩm:} D4. & Đạt mốc truy cập (chữ 7:1, ô bấm 44\,px); người dùng thử góp ý & V; \TGF{} ngày, \GioF{} giờ, \CPHDF\dong\\
+1.4.1 & \textbf{CSDL và sổ kho.} Migration, trigger chỉ ghi thêm, dịch vụ ghi sổ duy nhất có khóa. \emph{Sản phẩm:} một phần D5. & Test chặn UPDATE/DELETE và ghi đồng thời đạt & C; \TGG{} ngày, \GioG{} giờ, \CPHDG\dong\\
+1.4.2 & \textbf{Backend vận hành.} Đơn món, trừ kho, hủy, hao hụt, nhập hàng, bàn giao, cân trả, kiểm kê. & AC-01 đến AC-09 đạt & C; \TGH{} ngày, \GioH{} giờ, \CPHDH\dong\\
+1.4.3 & \textbf{Backend kiểm soát.} Chênh lệch, ngưỡng hai tầng, phiếu điều tra, tất toán, xu hướng, báo cáo AvT, phân quyền, nhật ký. & AC-10 đến AC-18 đạt & C; \TGI{} ngày, \GioI{} giờ, \CPHDI\dong\\
+1.4.4 & \textbf{Giao diện vận hành.} Màn phục vụ, bếp, thủ kho trên máy tính bảng; cập nhật tức thời. & Chạy đủ luồng kịch bản 1\,kg bò trên máy tính bảng & V; \TGJ{} ngày, \GioJ{} giờ, \CPHDJ\dong\\
+1.4.5 & \textbf{Giao diện quản lý.} Tổng quan, phiếu điều tra, cảnh báo, báo cáo AvT, danh mục, cài đặt, nhật ký. & Mọi chức năng F09--F12 dùng được trên giao diện & V; \TGK{} ngày, \GioK{} giờ, \CPHDK\dong\\
+1.4.6 & \textbf{Dữ liệu mẫu.} Sinh 30 ngày lịch sử có các vụ thất thoát dàn dựng; đồng hồ demo tua được. \emph{Sản phẩm:} D7. & Màn quản lý có đủ loại phiếu điều tra để trình diễn & C; \TGL{} ngày, \GioL{} giờ, \CPHDL\dong\\
+1.5.1 & \textbf{Kiểm thử.} Viết và chạy test theo AC, kiểm tra truy cập, sửa lỗi. \emph{Sản phẩm:} D8. & 18/18 AC đạt; không còn lỗi mức nghiêm trọng & T; \TGM{} ngày, \GioM{} giờ, \CPHDM\dong\\
+1.6.1 & \textbf{Đóng gói.} Docker Compose, README, kịch bản trình diễn. \emph{Sản phẩm:} D9. & Máy mới chạy được bằng các bước trong README & C; \TGN{} ngày, \GioN{} giờ, \CPHDN\dong\\
+1.6.2 & \textbf{Nghiệm thu.} Trình diễn theo kịch bản, đối chiếu AC, lập biên bản. \emph{Sản phẩm:} D10. & Biên bản có chữ ký của nhà tài trợ & C; \TGO{} ngày, \GioO{} giờ, \CPHDO\dong\\
+1.7.1 & \textbf{Đóng dự án.} Viết báo cáo, tổng kết bài học, lưu trữ tài liệu. \emph{Sản phẩm:} D11. & Báo cáo đủ 11 tiêu chí; nộp trước hạn & C; \TGP{} ngày, \GioP{} giờ, \CPHDP\dong\\
+\end{longtable}
+}
+
+\section{Xác nhận và kiểm soát phạm vi}
+
+Mỗi sản phẩm bàn giao được xác nhận ở cuối gói công việc tương ứng, dựa trên tiêu chí chấp nhận trong WBS Dictionary. Người xác nhận là chủ quán đối với yêu cầu và giao diện, quản lý dự án đối với các sản phẩm còn lại. Trong dự án có sáu yêu cầu thay đổi: năm được duyệt, một bị từ chối vì nằm ngoài phạm vi. Tất cả đều đi qua quy trình kiểm soát thay đổi và được ghi trong sổ thay đổi (Bảng~\ref{tab:so-thay-doi}). Nhóm không nhận yêu cầu nào ngoài quy trình này, để tránh phình phạm vi.

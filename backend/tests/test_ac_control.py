@@ -129,12 +129,12 @@ def test_ac16_avt_report_units_money_sorting_filters_excel(as_user, ref):
     return_shift(sk, current_shift(sk)["id"], {ref["BO"]: 0, ref["RAU"]: 700})  # rau thiếu 150 g
     rep = mgr.get("/reports/avt?location=bep")
     names = [r["ingredient"] for r in rep["rows"]]
-    assert names[:2] == ["Thịt bò", "Rau cải"]  # sắp theo tiền: 225.000 đ > 4.500 đ
+    assert names[:2] == ["Thịt bò", "Rau muống"]  # sắp theo tiền: 225.000 đ > 4.500 đ
     beef = rep["rows"][0]
     assert (float(beef["theoretical"]), float(beef["actual"]), float(beef["unexplained"])) == (100.0, 1000.0, 900.0)
     assert float(beef["pct"]) == 900.0 and float(beef["value"]) == 225000.0 and beef["tier"] == "must"
     only = mgr.get(f"/reports/avt?ingredient_id={ref['RAU']}&by_shift=true")
-    assert [r["ingredient"] for r in only["rows"]] == ["Rau cải"] and only["rows"][0]["shift"]
+    assert [r["ingredient"] for r in only["rows"]] == ["Rau muống"] and only["rows"][0]["shift"]
     kho = mgr.get("/reports/avt?location=kho")["rows"]
     assert [r["ingredient"] for r in kho] == ["Dầu ăn"] and float(kho[0]["theoretical"]) == 25.0
     assert float(kho[0]["unexplained"]) == 0.0  # nhóm C chưa kiểm kê kỳ này

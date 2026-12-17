@@ -1,0 +1,129 @@
+\chapter{Quản lý nguồn lực}
+\label{ch:nguon-luc}
+
+\section{Cơ cấu tổ chức}
+
+Dự án dùng cơ cấu \textbf{dự án thuần túy} (\emph{projectized}) quy mô nhỏ. Quản lý dự án có toàn quyền điều phối ba thành viên. Mỗi thành viên giữ một mảng chuyên môn chính và hỗ trợ mảng khác khi cần. Chủ quán là nhà tài trợ, giảng viên là người đánh giá kết quả (Hình~\ref{fig:to-chuc}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=nhan, rounded corners=3pt, fill=white, align=center, font=\small, minimum width=3.6cm, minimum height=1.1cm, inner sep=4pt},
+  ext/.style={box, draw=xam, dashed},
+  ln/.style={draw=xam, line width=0.7pt}]
+\node[ext] (gv) at (-3.2,2.4) {\textbf{Giảng viên học phần}\\đánh giá, góp ý};
+\node[ext] (cq) at (3.2,2.4) {\textbf{Chủ quán bia hơi}\\nhà tài trợ, nghiệm thu};
+\node[box, fill=nhan!10] (pm) at (0,0.8) {\textbf{Quản lý dự án}\\Nguyễn Thành Công};
+\node[box] (be) at (-4.4,-1.2) {\textbf{Backend, CSDL}\\Nguyễn Thành Công};
+\node[box] (fe) at (0,-1.2) {\textbf{Giao diện}\\Vương Đình Hiếu};
+\node[box] (qa) at (4.4,-1.2) {\textbf{Nghiệp vụ, kiểm thử}\\Trần Trung Hiếu};
+\draw[ln, dashed] (gv.south) |- (pm.west);
+\draw[ln, dashed] (cq.south) |- (pm.east);
+\draw[ln] (pm.south) -- ++(0,-0.45) -| (be.north);
+\draw[ln] (pm.south) -- (fe.north);
+\draw[ln] (pm.south) -- ++(0,-0.45) -| (qa.north);
+\node[font=\scriptsize, text=xam, align=center] at (0,-2.5) {nét liền: quan hệ chỉ đạo trong nhóm; nét đứt: bên ngoài nhóm};
+\end{tikzpicture}
+\caption{Cơ cấu tổ chức dự án}
+\label{fig:to-chuc}
+\end{figure}
+
+\section{Vai trò và trách nhiệm}
+
+\begin{table}[H]
+\centering\small
+\caption{Vai trò và trách nhiệm}
+\label{tab:vai-tro}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm} Y L{3.6cm}@{}}
+\toprule
+\hdr \thead{Vai trò} & \thead{Trách nhiệm} & \thead{Kỹ năng cần}\\
+\midrule
+Quản lý dự án (C) & Lập và theo dõi kế hoạch; họp tuần; báo cáo EVM; duyệt thay đổi nhỏ; làm việc với chủ quán và giảng viên & Lập kế hoạch, giao tiếp\\
+Phát triển backend (C) & Thiết kế CSDL, sổ kho, API, phân quyền, dữ liệu mẫu, đóng gói Docker & Python, SQL, PostgreSQL\\
+Thiết kế, phát triển giao diện (V) & Thiết kế màn hình theo vai trò, lập trình React, kiểm tra truy cập & React, TypeScript, thiết kế UI\\
+Phân tích nghiệp vụ, kiểm thử (T) & Khảo sát, viết đặc tả và AC, viết test, chạy kịch bản, quản lý lỗi, soạn tài liệu & Phân tích, kiểm thử, viết tài liệu\\
+Nhà tài trợ (chủ quán) & Duyệt Charter, yêu cầu, thay đổi lớn; ký nghiệm thu & --\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ma trận RACI}
+
+Ma trận RACI xác định ai làm gì cho từng gói công việc: \textbf{R} là người thực hiện, \textbf{A} là người chịu trách nhiệm cuối cùng (mỗi gói đúng một A), \textbf{C} là người được tham vấn, \textbf{I} là người được thông báo.
+
+\begin{table}[H]
+\centering\small
+\caption{Ma trận RACI}
+\label{tab:raci}
+\newcommand\R{\cellcolor{nhan!22}R}
+\newcommand\A{\cellcolor{nhan!45}\textbf{A}}
+\newcommand\RA{\cellcolor{nhan!45}\textbf{A}/R}
+\begin{tabular}{@{}l L{5.6cm} C{1.3cm} C{1.3cm} C{1.3cm} C{1.3cm} C{1.3cm}@{}}
+\toprule
+\hdr \thead{WBS} & \thead{Gói công việc} & \thead{C} & \thead{V} & \thead{T} & \thead{Chủ quán} & \thead{GV}\\
+\midrule
+1.1.1 & Khởi tạo, Project Charter & \RA & C & C & A & I\\
+1.1.2 & Kế hoạch quản lý dự án & \RA & C & R & I & I\\
+1.2.1 & Khảo sát nghiệp vụ & C & R & \RA & C & --\\
+1.2.2 & Đặc tả yêu cầu, AC & C & C & \RA & A & I\\
+1.3.1 & Thiết kế hệ thống & \RA & C & R & -- & --\\
+1.3.2 & Thiết kế giao diện & C & \RA & C & C & --\\
+1.4.1 & CSDL, sổ kho & \RA & I & C & -- & --\\
+1.4.2 & Backend vận hành & \RA & C & R & -- & --\\
+1.4.3 & Backend kiểm soát & \RA & C & R & -- & --\\
+1.4.4 & Giao diện vận hành & C & \RA & C & C & --\\
+1.4.5 & Giao diện quản lý & R & \RA & C & C & --\\
+1.4.6 & Dữ liệu mẫu & \RA & I & R & -- & --\\
+1.5.1 & Kiểm thử, sửa lỗi & R & R & \RA & I & --\\
+1.6.1 & Đóng gói, hướng dẫn & \RA & I & R & -- & --\\
+1.6.2 & Nghiệm thu & \RA & R & R & A & I\\
+1.7.1 & Báo cáo, đóng dự án & \RA & R & R & I & A\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ở các gói 1.1.1, 1.2.2 và 1.6.2, chủ quán là người chịu trách nhiệm cuối cùng, vì đó là những quyết định của nhà tài trợ: duyệt Charter, duyệt yêu cầu, ký nghiệm thu. Ô ``A/R'' trong cột nhóm dự án có nghĩa là người đó vừa thực hiện vừa chịu trách nhiệm phía nhóm. Ở gói 1.7.1, giảng viên là người chấm báo cáo.
+
+\section{Phân bổ nguồn lực}
+
+Mỗi thành viên dành tối đa 4 giờ mỗi ngày, tức 20 giờ mỗi tuần, cho dự án. Bảng~\ref{tab:tai} và Hình~\ref{fig:tai} cho số giờ mỗi người theo tuần, tính theo lịch sớm nhất.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=5.6cm, ybar=0pt, bar width=3.6pt,
+  xlabel={Tuần}, ylabel={Giờ/tuần}, xmin=0.3, xmax=18.7, ymin=0, ymax=26,
+  xtick={1,...,18}, ytick={0,5,10,15,20,25},
+  grid=major, grid style={line width=0.3pt, draw=black!12}, axis lines=left,
+  tick label style={font=\small}, label style={font=\small},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none, font=\small},
+  cycle list={{fill=nhan,draw=none},{fill=xanh,draw=none},{fill=luc,draw=none}},
+]
+\input{sinh/bieu_do_nguon_luc}
+\legend{C: Nguyễn Thành Công, V: Vương Đình Hiếu, T: Trần Trung Hiếu}
+\draw[crit, dashed, line width=0.8pt] (axis cs:0.3,20) -- (axis cs:18.7,20) node[pos=0.97, above, font=\scriptsize] {giới hạn 20 giờ};
+\end{axis}
+\end{tikzpicture}
+\caption{Biểu đồ phân bổ nguồn lực theo tuần}
+\label{fig:tai}
+\end{figure}
+
+{\small
+\begin{longtable}{@{}c c c c c@{}}
+\caption{Số giờ theo tuần của từng thành viên}\label{tab:tai}\\
+\toprule
+\hdr \thead{Tuần} & \thead{C} & \thead{V} & \thead{T} & \thead{Cộng}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Tuần} & \thead{C} & \thead{V} & \thead{T} & \thead{Cộng}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inp{sinh/bang_tai_nguon_luc}
+\end{longtable}
+}
+
+Không thành viên nào vượt 20 giờ mỗi tuần, nên kế hoạch khả thi về nguồn lực. Tải không đều giữa các tuần: V gần như rảnh ở tuần 4, 7, 11 (chờ thiết kế và API); C chỉ làm 5 giờ ở tuần 13. Khi một hoạt động găng có nguy cơ trễ, quản lý dự án có thể dùng những khoảng trống này. Ví dụ, ở tuần 7, V có thể viết test giao diện hoặc hỗ trợ T chuẩn bị kịch bản kiểm thử.

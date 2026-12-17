@@ -1,0 +1,167 @@
+\chapter{Quản lý chi phí}
+\label{ch:chi-phi}
+
+Chi phí được quản lý theo ba bước: ước lượng chi phí cho từng gói công việc, cộng lại thành ngân sách, rồi phân bổ theo thời gian để có đường cơ sở chi phí. Đường cơ sở này là căn cứ để đo hiệu quả chi phí bằng EVM ở Chương~\ref{ch:tich-hop}. Đơn vị tiền là đồng Việt Nam.
+
+\section{Phương pháp ước lượng}
+
+Nhóm dùng \textbf{ước lượng từ dưới lên} (\emph{bottom-up}): chi phí mỗi hoạt động bằng giờ công của từng người nhân với đơn giá, cộng thêm chi phí trực tiếp nếu có.
+\[
+C_k = D_k \times \sum_{p} h_{k,p}\, r_p \;+\; T_k,
+\]
+trong đó $D_k$ là thời lượng (ngày), $h_{k,p}$ là số giờ mỗi ngày người $p$ dành cho hoạt động $k$, $r_p$ là đơn giá giờ công của người $p$, và $T_k$ là chi phí trực tiếp của hoạt động.
+
+Thành viên nhóm là sinh viên nên không được trả lương thật. Đơn giá giờ công là \textbf{chi phí cơ hội}, tham khảo mức thù lao làm thêm cho lập trình viên thực tập và có điều chỉnh theo vai trò (Bảng~\ref{tab:don-gia}). Các phần mềm dùng trong dự án (Python, FastAPI, React, PostgreSQL, Docker, Git) đều miễn phí, nên không có chi phí bản quyền.
+
+\begin{table}[H]
+\centering\small
+\caption{Nhân lực, đơn giá và tổng giờ công}
+\label{tab:don-gia}
+\begin{tabularx}{\textwidth}{@{}c l Y r r r@{}}
+\toprule
+\hdr \thead{Mã} & \thead{Thành viên} & \thead{Vai trò} & \thead{Đơn giá (đ/giờ)} & \thead{Giờ} & \thead{Thành tiền (đ)}\\
+\midrule
+\inp{sinh/bang_nhan_luc}
+\midrule
+& \textbf{Tổng} & & & \textbf{\TongGio} & \textbf{\ChiPhiNhanCong}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Chi phí trực tiếp ngoài nhân công}
+\label{tab:truc-tiep}
+\begin{tabularx}{\textwidth}{@{}c Y r@{}}
+\toprule
+\hdr \thead{Hoạt động} & \thead{Nội dung} & \thead{Số tiền (đ)}\\
+\midrule
+\inp{sinh/bang_chi_phi_truc_tiep}
+\midrule
+& \textbf{Tổng} & \textbf{\ChiPhiTrucTiep}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ước lượng chi phí theo hoạt động}
+
+Cột nguồn lực ghi số giờ mỗi ngày của từng người, ví dụ ``C:4'' nghĩa là Nguyễn Thành Công làm 4 giờ mỗi ngày cho hoạt động đó.
+
+{\small
+\begin{longtable}{@{}c c L{4.9cm} L{2.2cm} r r r r@{}}
+\caption{Ước lượng chi phí theo hoạt động (đồng)}\label{tab:chi-phi-hd}\\
+\toprule
+\hdr \thead{Mã} & \thead{WBS} & \thead{Hoạt động} & \thead{Nguồn lực} & \thead{Giờ} & \thead{Nhân công} & \thead{Trực tiếp} & \thead{Cộng}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{WBS} & \thead{Hoạt động} & \thead{Nguồn lực} & \thead{Giờ} & \thead{Nhân công} & \thead{Trực tiếp} & \thead{Cộng}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inp{sinh/bang_chi_phi}
+\midrule
+& & \textbf{Tổng ước lượng} & & \textbf{\TongGio} & \textbf{\ChiPhiNhanCong} & \textbf{\ChiPhiTrucTiep} & \textbf{\UocLuong}\\
+\end{longtable}
+}
+
+\section{Ngân sách}
+
+Ngân sách được xây từ ước lượng theo các lớp sau (Bảng~\ref{tab:ngan-sach}):
+\begin{itemize}
+\item \textbf{Ước lượng chi phí các gói công việc}, tức BAC: \UocLuong\dong.
+\item \textbf{Dự phòng rủi ro} (\emph{contingency reserve}) bằng \TyLeDuPhong\% ước lượng. Khoản này dành cho các rủi ro đã nhận diện ở Chương~\ref{ch:rui-ro}, như yêu cầu thay đổi giao diện hay lỗi phát sinh khi kiểm thử. Quản lý dự án được phép dùng khoản này.
+\item \textbf{Dự phòng quản lý} (\emph{management reserve}) bằng \TyLeQuanLy\% đường cơ sở, dành cho rủi ro chưa lường trước. Muốn dùng khoản này phải được nhà tài trợ duyệt.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Cấu thành ngân sách}
+\label{tab:ngan-sach}
+\begin{tabularx}{\textwidth}{@{}Y r@{}}
+\toprule
+\hdr \thead{Khoản mục} & \thead{Số tiền (đ)}\\
+\midrule
+Chi phí nhân công & \ChiPhiNhanCong\\
+Chi phí trực tiếp & \ChiPhiTrucTiep\\
+\textbf{Ước lượng các gói công việc (BAC)} & \textbf{\UocLuong}\\
+Dự phòng rủi ro (\TyLeDuPhong\%) & \DuPhongRuiRo\\
+\textbf{Đường cơ sở chi phí} & \textbf{\DuongCoSo}\\
+Dự phòng quản lý (\TyLeQuanLy\%) & \DuPhongQuanLy\\
+\textbf{Ngân sách dự án} & \textbf{\NganSach}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Phân bổ ước lượng theo WBS mức 2 (đồng)}
+\label{tab:ngan-sach-wbs}
+\begin{tabularx}{\textwidth}{@{}Y r r r r@{}}
+\toprule
+\hdr \thead{Nhóm công việc} & \thead{Nhân công} & \thead{Trực tiếp} & \thead{Cộng} & \thead{Tỷ trọng}\\
+\midrule
+\inp{sinh/bang_ngan_sach_wbs}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nhóm Xây dựng (1.4) chiếm phần lớn chi phí. Đây cũng là nhóm có nhiều hoạt động găng nhất, nên được theo dõi sát nhất.
+
+\section{Đường cơ sở chi phí}
+\label{sec:duong-co-so}
+
+Chi phí mỗi hoạt động được rải đều trên các ngày của nó theo lịch sớm nhất (ES). Cộng dồn theo tuần ta được đường cơ sở chi phí, có dạng chữ S (Hình~\ref{fig:duong-co-so}, Bảng~\ref{tab:duong-co-so}). Đường nét liền là kế hoạch chi tiêu BAC, đường nét đứt đã cộng thêm dự phòng rủi ro.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=7cm,
+  xlabel={Tuần}, ylabel={Triệu đồng (cộng dồn)},
+  xmin=0, xmax=18.5, ymin=0, ymax=58, xtick={1,...,18},
+  ytick={0,10,20,30,40,50},
+  grid=major, grid style={line width=0.3pt, draw=black!12},
+  axis lines=left, tick label style={font=\small}, label style={font=\small},
+  legend style={at={(0.02,0.98)}, anchor=north west, draw=none, font=\small, fill=white},
+  legend cell align=left,
+  every axis plot/.append style={line width=1.2pt},
+]
+\addplot[color=xanh, mark=*, mark size=1.4pt] table {sinh/duong_co_so.dat};
+\addlegendentry{Đường cơ sở, chưa tính dự phòng (BAC)}
+\addplot[color=nhan, dashed] table {sinh/duong_co_so_dp.dat};
+\addlegendentry{Cộng dự phòng rủi ro}
+\addplot[color=xam, dotted, line width=0.8pt] coordinates {(0,\NganSachSo) (18.5,\NganSachSo)};
+\addlegendentry{Ngân sách dự án}
+\end{axis}
+\end{tikzpicture}
+\caption{Đường cơ sở chi phí}
+\label{fig:duong-co-so}
+\end{figure}
+
+{\small
+\begin{longtable}{@{}c c r r r@{}}
+\caption{Đường cơ sở chi phí theo tuần (đồng)}\label{tab:duong-co-so}\\
+\toprule
+\hdr \thead{Tuần} & \thead{Bắt đầu} & \thead{Chi trong tuần} & \thead{Cộng dồn (PV)} & \thead{Cộng dồn có dự phòng}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Tuần} & \thead{Bắt đầu} & \thead{Chi trong tuần} & \thead{Cộng dồn (PV)} & \thead{Cộng dồn có dự phòng}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\inp{sinh/bang_duong_co_so}
+\end{longtable}
+}
+
+\section{Kiểm soát chi phí}
+
+Mỗi tối thứ Sáu, từng thành viên ghi số giờ thực tế theo mã hoạt động vào bảng chấm công chung. Quản lý dự án tính EV, AC và các chỉ số CPI, SPI (Mục~\ref{sec:evm}), rồi áp quy tắc sau:
+\begin{itemize}
+\item CPI $\ge 0{,}95$: bình thường.
+\item $0{,}90 \le$ CPI $< 0{,}95$: tìm nguyên nhân, báo cáo trong buổi họp tuần, có thể dùng dự phòng rủi ro.
+\item CPI $< 0{,}90$, hoặc EAC vượt đường cơ sở: lập yêu cầu thay đổi, xem lại phạm vi hoặc xin dùng dự phòng quản lý.
+\end{itemize}

@@ -25,7 +25,7 @@ def test_ac01_kitchen_list_in_confirmation_order(as_user, ref):
 
     items = as_user("bep1").get("/kitchen/items")
     assert [(i["table"], i["name"]) for i in items] == [
-        ("B1", "Bò xào"), ("B1", "Gà rang"), ("B2", "Phở bò"), ("B1", "Rau cải xào tỏi")]
+        ("B1", "Bò xào"), ("B1", "Gà rang"), ("B2", "Bò tái chanh"), ("B1", "Rau muống xào tỏi")]
     assert all(i["order_id"] != draft["id"] for i in items)
 
 

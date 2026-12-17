@@ -1,0 +1,84 @@
+\chapter{Quản lý truyền thông và các bên liên quan}
+\label{ch:truyen-thong}
+
+\section{Phân tích các bên liên quan}
+
+Bảng~\ref{tab:stakeholder} là sổ đăng ký các bên liên quan. Mỗi bên được đánh giá theo mức quyền lực (khả năng ảnh hưởng đến quyết định của dự án) và mức quan tâm (mức độ bị dự án tác động), mỗi mức chấm từ 1 đến 5.
+
+{\small
+\begin{longtable}{@{}l L{3.2cm} L{5.1cm} c c L{3cm}@{}}
+\caption{Sổ đăng ký các bên liên quan}\label{tab:stakeholder}\\
+\toprule
+\hdr \thead{Mã} & \thead{Bên liên quan} & \thead{Mong đợi, mối quan tâm} & \thead{QL} & \thead{QT} & \thead{Chiến lược}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{Bên liên quan} & \thead{Mong đợi, mối quan tâm} & \thead{QL} & \thead{QT} & \thead{Chiến lược}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+S1 & Chủ quán (nhà tài trợ) & Biết hàng đi đâu, giảm thất thoát; chi phí thấp; nhân viên chịu dùng & 5 & 5 & Quản lý chặt\\
+S2 & Quản lý nhà hàng & Có báo cáo rõ ràng, xử lý phiếu điều tra nhanh & 4 & 5 & Quản lý chặt\\
+S3 & Giảng viên học phần & Dự án áp dụng đúng quy trình quản lý dự án; báo cáo đủ minh chứng & 5 & 3 & Giữ hài lòng\\
+S4 & Bếp trưởng ca & Không bị đổ lỗi oan; thao tác nhanh giữa giờ cao điểm & 3 & 5 & Thông báo đầy đủ, mời thử\\
+S5 & Nhân viên bếp & Màn hình dễ nhìn, ít thao tác & 2 & 4 & Thông báo đầy đủ\\
+S6 & Thủ kho & Nhập hàng, bàn giao, cân trả nhanh; không phải đếm hai lần & 2 & 4 & Thông báo đầy đủ\\
+S7 & Nhân viên phục vụ & Biết ngay món hết, món xong & 2 & 4 & Thông báo đầy đủ\\
+S8 & Nhóm Dự án 2 (quầy) & Ranh giới bếp với quầy rõ ràng; dùng chung danh mục bàn nếu cần & 2 & 2 & Theo dõi\\
+S9 & Nhóm dự án & Hoàn thành đúng hạn, đạt điểm tốt, học được kỹ năng & 3 & 5 & Quản lý chặt\\
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15, font=\small]
+\fill[nhat] (0,0) rectangle (5,5);
+\fill[nhan!10] (2.5,2.5) rectangle (5,5);
+\draw[xam] (0,0) rectangle (5,5); \draw[xam] (2.5,0) -- (2.5,5); \draw[xam] (0,2.5) -- (5,2.5);
+\node[text=xam, font=\scriptsize\bfseries] at (1.25,4.75) {GIỮ HÀI LÒNG};
+\node[text=nhan, font=\scriptsize\bfseries] at (3.75,4.75) {QUẢN LÝ CHẶT};
+\node[text=xam, font=\scriptsize\bfseries] at (1.25,0.25) {THEO DÕI};
+\node[text=xam, font=\scriptsize\bfseries] at (3.75,0.25) {THÔNG BÁO ĐẦY ĐỦ};
+\draw[-{Stealth}] (0,0) -- (5.4,0) node[right] {Quan tâm};
+\draw[-{Stealth}] (0,0) -- (0,5.4) node[above] {Quyền lực};
+\foreach \x/\y/\t in {4.6/4.6/S1, 4.6/3.7/S2, 2.0/4.6/S3, 4.4/2.9/S4, 3.6/1.8/S5, 3.6/1.2/S6, 4.4/1.5/S7, 1.6/1.6/S8, 4.0/3.1/S9}
+  {\fill[nhan] (\x,\y) circle (2.2pt); \node[right=1pt] at (\x,\y) {\t};}
+\end{tikzpicture}
+\caption{Lưới quyền lực -- quan tâm}
+\label{fig:luoi}
+\end{figure}
+
+Chủ quán và quản lý nhà hàng là hai bên quan trọng nhất. Bếp trưởng có quyền lực trung bình nhưng ảnh hưởng lớn đến việc hệ thống có được dùng thật hay không: bếp trưởng là người ký nhận và là người bị quy trách nhiệm khi có chênh lệch. Vì vậy, nhóm mời bếp trưởng thử giao diện sớm và thiết kế phiếu điều tra theo hướng ``gợi ý nguyên nhân kèm bằng chứng'' thay vì ``quy lỗi''. Người ký nhận cũng không được tự kết luận phiếu của ca mình.
+
+\section{Kế hoạch truyền thông}
+
+\begin{table}[H]
+\centering\small
+\caption{Kế hoạch truyền thông}
+\label{tab:truyen-thong}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} Y L{1.9cm} L{2.2cm} L{1.5cm}@{}}
+\toprule
+\hdr \thead{Thông tin} & \thead{Nội dung} & \thead{Người nhận} & \thead{Kênh} & \thead{Tần suất}\\
+\midrule
+Họp nhóm hằng tuần & Việc đã xong, việc tuần tới, vướng mắc, rủi ro mới; cập nhật bảng EVM & S9 & Gặp trực tiếp hoặc Google Meet & Tối thứ Sáu\\
+Báo cáo tình trạng & Mẫu một trang: tiến độ, SPI, CPI, rủi ro hàng đầu, thay đổi (Phụ lục~\ref{pl:mau-bao-cao}) & S1, S3 & Email & 2 tuần/lần\\
+Trao đổi hằng ngày & Hỏi nhanh, báo việc xong, báo lỗi & S9 & Nhóm Zalo & Hằng ngày\\
+Mã nguồn, tài liệu & Mã, đặc tả, thiết kế, kịch bản demo & S9 & GitHub, Google Drive & Liên tục\\
+Duyệt yêu cầu, thiết kế & Trình bày đặc tả, prototype; lấy ý kiến & S1, S2, S4 & Gặp tại quán & Mốc M2, M3\\
+Thử giao diện & Cho người dùng thao tác, ghi góp ý & S4--S7 & Gặp tại quán & Cuối 1.3.2, 1.4.4\\
+Yêu cầu thay đổi & Phiếu CR, kết quả phân tích, quyết định & Người đề xuất, S1 & Email & Khi phát sinh\\
+Thống nhất ranh giới & Phạm vi bếp và quầy, dữ liệu dùng chung & S8 & Gặp trực tiếp & Tuần 2\\
+Nghiệm thu, báo cáo cuối & Trình diễn, biên bản, báo cáo PDF & S1, S3 & Gặp trực tiếp, nộp bài & Mốc M7, M8\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Báo cáo và trao đổi thông tin}
+
+\begin{itemize}
+\item \textbf{Báo cáo tình trạng hai tuần một lần} gửi chủ quán và giảng viên. Báo cáo dài một trang, theo một mẫu cố định: trạng thái chung (xanh, vàng, đỏ), các mốc, SPI và CPI, ba rủi ro hàng đầu, các thay đổi đã duyệt, việc cần nhà tài trợ quyết. Mẫu ở Phụ lục~\ref{pl:mau-bao-cao}.
+\item \textbf{Biên bản họp tuần} ghi quyết định và việc cần làm kèm người phụ trách, hạn. Biên bản lưu trên Google Drive.
+\item \textbf{Nguyên tắc leo thang:} vướng mắc trong nhóm phải báo cho quản lý dự án trong vòng 24 giờ. Việc vượt quyền quản lý dự án (thay đổi phạm vi, dùng dự phòng quản lý) được chuyển lên chủ quán trong vòng 3 ngày.
+\item \textbf{Một nguồn sự thật:} trạng thái công việc chỉ cập nhật ở một bảng việc chung; mã nguồn và tài liệu có lịch sử phiên bản trên Git.
+\end{itemize}

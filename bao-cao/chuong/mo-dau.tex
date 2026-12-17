@@ -1,0 +1,47 @@
+\chapter*{Mở đầu}
+\addcontentsline{toc}{chapter}{Mở đầu}
+\markboth{Mở đầu}{}
+
+Ở một nhà hàng bia hơi, bia do quầy quản lý, còn các món nhắm do bếp làm. Bếp làm việc nhanh và thường xuyên báo hết hàng giữa ca, nên khó biết số nguyên liệu không khớp nằm ở đâu: do nhập thiếu, sơ chế hỏng, định lượng sai hay thất thoát. Dự án này xây dựng một hệ thống quản lý bếp để trả lời câu hỏi đó bằng số liệu. Hệ thống so lượng nguyên liệu \emph{đáng lẽ phải dùng} theo số món đã bán với lượng \emph{thực tế đã dùng} (phương pháp AvT, \emph{actual versus theoretical}). Chênh lệch được quy ra gam và tiền, gắn với ca và người đã ký nhận. Khi lệch vượt ngưỡng, hệ thống mở phiếu điều tra và buộc quản lý giải trình.
+
+Báo cáo trình bày dự án theo các lĩnh vực quản lý dự án trong PMBOK~\cite{pmbok6,pmbok7} và ISO 21502~\cite{iso21502}, theo đúng thứ tự tiêu chí đánh giá của học phần. Bảng~\ref{tab:doi-chieu} chỉ ra nơi đặt nội dung và minh chứng cho từng tiêu chí.
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu tiêu chí đánh giá với nội dung báo cáo}
+\label{tab:doi-chieu}
+\small
+\begin{tabularx}{\textwidth}{@{}c L{4.1cm} Y c@{}}
+\toprule
+\hdr \thead{TT} & \thead{Tiêu chí} & \thead{Nội dung và minh chứng trong báo cáo} & \thead{Điểm}\\
+\midrule
+1 & Khởi tạo dự án & Chương~\ref{ch:khoi-tao}: bài toán, mục tiêu, khả thi, các bên liên quan, Project Charter (Bảng~\ref{tab:charter}) & 0,5\\
+2 & Quản lý phạm vi & Chương~\ref{ch:pham-vi}: yêu cầu, phạm vi, sản phẩm bàn giao, WBS (Hình~\ref{fig:wbs}), WBS Dictionary & 1,5\\
+3 & Quản lý tiến độ & Chương~\ref{ch:tien-do}: hoạt động, phụ thuộc, PERT, sơ đồ mạng, đường găng, Gantt & 1\\
+4 & Quản lý chi phí & Chương~\ref{ch:chi-phi}: ước lượng, ngân sách, đường cơ sở chi phí & 1\\
+5 & Quản lý chất lượng & Chương~\ref{ch:chat-luong}: tiêu chuẩn, tiêu chí nghiệm thu, đảm bảo và kiểm soát chất lượng & 0,5\\
+6 & Quản lý nguồn lực & Chương~\ref{ch:nguon-luc}: cơ cấu tổ chức, phân bổ nguồn lực, RACI & 0,5\\
+7 & Truyền thông, các bên liên quan & Chương~\ref{ch:truyen-thong}: phân tích các bên liên quan, kế hoạch truyền thông, báo cáo & 0,5\\
+8 & Quản lý rủi ro & Chương~\ref{ch:rui-ro}: nhận diện, phân tích, sổ đăng ký, kế hoạch ứng phó & 1\\
+9 & Tích hợp, giám sát, kiểm soát & Chương~\ref{ch:tich-hop}: nhất quán kế hoạch, EVM, kiểm soát thay đổi & 1\\
+10 & Kết quả thực hiện & Chương~\ref{ch:ket-qua}: sản phẩm bàn giao, giao diện, đối chiếu yêu cầu, nghiệm thu, hạn chế; Phụ lục & 2\\
+11 & Chất lượng báo cáo & Toàn văn, Tài liệu tham khảo & 0,5\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Từ viết tắt}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+AC (nghiệm thu) & Tiêu chí nghiệm thu (\emph{acceptance criteria}), đánh số AC-01 đến AC-18\\
+AC (EVM) & Chi phí thực tế (\emph{actual cost})\\
+AvT & Thực tế so với lý thuyết (\emph{actual versus theoretical})\\
+BAC & Ngân sách khi hoàn thành (\emph{budget at completion})\\
+CPI, SPI & Chỉ số hiệu quả chi phí, tiến độ\\
+CR & Yêu cầu thay đổi (\emph{change request})\\
+EV, PV & Giá trị thu được, giá trị kế hoạch\\
+EVM & Quản lý giá trị thu được (\emph{earned value management})\\
+PERT & Kỹ thuật ước lượng ba điểm\\
+RACI & Ma trận trách nhiệm: thực hiện, chịu trách nhiệm, tham vấn, được thông báo\\
+SoD & Phân tách nhiệm vụ (\emph{segregation of duties})\\
+WBS & Cấu trúc phân rã công việc (\emph{work breakdown structure})\\
+\end{tabularx}

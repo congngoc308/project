@@ -1,0 +1,100 @@
+\chapter{Quản lý chất lượng}
+\label{ch:chat-luong}
+
+Kế hoạch chất lượng có ba phần: tiêu chuẩn chất lượng mà sản phẩm phải đạt, đảm bảo chất lượng (QA, phòng lỗi trong quá trình làm) và kiểm soát chất lượng (QC, kiểm tra sản phẩm để phát hiện lỗi). Tiêu chí nghiệm thu được viết ngay từ giai đoạn đặc tả. Mỗi tiêu chí có một test tự động tương ứng, nên ``đạt'' hay ``không đạt'' được kiểm bằng máy, không dựa vào cảm nhận.
+
+\section{Tiêu chuẩn chất lượng}
+
+Nhóm chọn các đặc tính chất lượng phù hợp với bài toán từ mô hình ISO/IEC 25010~\cite{iso25010}, rồi đặt chỉ tiêu đo được cho từng đặc tính (Bảng~\ref{tab:tieu-chuan}).
+
+\begin{table}[H]
+\centering\small
+\caption{Tiêu chuẩn chất lượng sản phẩm}
+\label{tab:tieu-chuan}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} Y L{4.4cm}@{}}
+\toprule
+\hdr \thead{Đặc tính} & \thead{Chỉ tiêu} & \thead{Cách đo}\\
+\midrule
+Phù hợp chức năng & 18/18 tiêu chí nghiệm thu đạt & Bộ test pytest theo AC\\
+Toàn vẹn dữ liệu & Sổ kho, nhật ký không sửa, xóa được; ghi đồng thời không sai tồn & Test trigger và test ghi đồng thời\\
+Bảo mật & Phân quyền kiểm ở máy chủ; PIN băm bcrypt; khóa sau 5 lần sai & AC-17, rà soát mã\\
+Khả năng dùng & Chữ tương phản $\ge$ 7:1, cỡ chữ $\ge$ 14\,px, ô bấm $\ge$ 44\,px; người mới làm được kịch bản 1\,kg bò trong 10 phút & axe-core; thử với người dùng\\
+Hiệu năng & Món mới hiện ở bếp $\le$ 2\,s; báo cáo AvT 30 ngày $\le$ 3\,s & Đo trên dữ liệu mẫu 30 ngày\\
+Dễ triển khai & Máy mới chạy được chỉ bằng các bước trong README & Thử trên máy chưa cài gì\\
+Dễ bảo trì & Mã kiểu chặt (TypeScript strict); quy ước ghi trong tài liệu; mọi biến động tồn đi qua một dịch vụ & \texttt{tsc -b} không lỗi; rà soát mã\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tiêu chí nghiệm thu}
+
+Bảng~\ref{tab:ac} liệt kê 18 tiêu chí nghiệm thu trong bản mô tả v1.5. Đây là căn cứ để chủ quán ký nghiệm thu. Kết quả đối chiếu từng tiêu chí nằm ở Bảng~\ref{tab:truy-vet}.
+
+{\small
+\begin{longtable}{@{}l L{11.4cm} l@{}}
+\caption{Tiêu chí nghiệm thu}\label{tab:ac}\\
+\toprule
+\hdr \thead{Mã} & \thead{Tiêu chí} & \thead{YC}\\
+\midrule
+\endfirsthead
+\toprule
+\hdr \thead{Mã} & \thead{Tiêu chí} & \thead{YC}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AC-01 & Bếp thấy món theo đúng thứ tự phục vụ xác nhận & F01, F02\\
+AC-02 & Món chuyển Đang chế biến thì kho trừ theo phiên bản công thức đang hiệu lực; bấm Xong không trừ thêm & F02, F11\\
+AC-03 & Hủy món trước khi chế biến không tạo giao dịch kho & F03\\
+AC-04 & Hủy món đã chế biến cần bếp trưởng xác nhận bằng PIN; nguyên liệu chuyển sang hao hụt & F03\\
+AC-05 & Công thức có tỷ lệ hao hụt sơ chế thì lượng xuất được quy đổi đúng & F03\\
+AC-06 & Phiếu nhập đã nhận làm tăng tồn Kho và cập nhật đơn giá & F05\\
+AC-07 & Bàn giao chưa ký thì chưa chuyển tồn sang Bếp; cân trả trễ sinh cảnh báo & F06\\
+AC-08 & Màn cân trả và kiểm kê không hiện tồn sổ; bếp không vào được màn cân trả & F07\\
+AC-09 & Điều chỉnh kiểm kê tách biệt với chênh lệch đang chờ xử lý & F07\\
+AC-10 & Bán 49 hoặc 51 phần với 1\,kg bò: chênh lệch nằm trong ngưỡng, không mở phiếu & F08\\
+AC-11 & Nhận 1\,kg bò, bán 5 phần, trả 0\,g: mở phiếu điều tra thiếu 900\,g, khoảng 225.000\,đ, gắn với bếp trưởng đã ký & F06, F08\\
+AC-12 & Báo hết nguyên liệu: khóa các món dùng nguyên liệu đó, món đang chờ chuyển ``Hết nguyên liệu'', phục vụ nhận báo & F04, F01\\
+AC-13 & Kết luận ``nhập sai'' tạo điều chỉnh có liên kết với phiếu nhập, không ghi thành hao hụt & F09\\
+AC-14 & Báo hết món chỉ khóa bán, tồn kho không đổi & F04\\
+AC-15 & Thiếu nhỏ cùng chiều trong 3 ca liên tiếp sinh cảnh báo xu hướng & F08\\
+AC-16 & Báo cáo AvT có đơn vị, quy ra tiền, sắp xếp theo tiền, lọc theo vị trí, ca, xuất Excel & F10\\
+AC-17 & Mỗi vai trò chỉ gọi được chức năng của mình; người ký nhận không kết luận phiếu của ca mình & F12\\
+AC-18 & Nhật ký ghi ai tạo, sửa, duyệt, hủy, lúc nào & F12\\
+\end{longtable}
+}
+
+\section{Kế hoạch đảm bảo chất lượng}
+
+Đảm bảo chất lượng là các hoạt động trong quá trình làm, nhằm giảm khả năng phát sinh lỗi:
+\begin{itemize}
+\item \textbf{Viết tiêu chí trước khi lập trình.} Mỗi chức năng có AC đo được từ giai đoạn đặc tả (gói 1.2.2).
+\item \textbf{Rà soát thiết kế} ở cuối gói 1.3.1. Cả nhóm đối chiếu ERD và sơ đồ luồng với 18 AC trước khi lập trình.
+\item \textbf{Quy ước bắt buộc} ghi trong tài liệu dự án: mọi biến động tồn phải đi qua dịch vụ sổ kho; giờ nghiệp vụ lấy từ một đồng hồ duy nhất; phân quyền kiểm ở máy chủ.
+\item \textbf{Rà soát mã chéo.} Mỗi thay đổi lớn được một thành viên khác đọc lại trước khi gộp vào nhánh chính.
+\item \textbf{Ràng buộc ở tầng CSDL.} Trigger chặn sửa, xóa sổ kho; khóa dòng theo thứ tự cố định khi ghi nhiều nguyên liệu, để lỗi lập trình không làm hỏng dữ liệu.
+\item \textbf{Thử với người dùng.} Ở cuối gói 1.3.2 và 1.4.4, người đóng vai bếp và phục vụ thao tác trên máy tính bảng thật; góp ý được ghi lại thành việc cần làm.
+\end{itemize}
+
+\section{Kế hoạch kiểm soát chất lượng}
+
+\begin{table}[H]
+\centering\small
+\caption{Hoạt động kiểm soát chất lượng}
+\label{tab:qc}
+\begin{tabularx}{\textwidth}{@{}L{3cm} Y L{2.2cm} L{2.4cm}@{}}
+\toprule
+\hdr \thead{Hoạt động} & \thead{Nội dung} & \thead{Khi nào} & \thead{Người làm}\\
+\midrule
+Kiểm thử tự động & 24 test pytest: 18 AC, sổ kho chỉ ghi thêm, ghi đồng thời, bước ``Đã bưng''; chạy trên CSDL kiểm thử riêng & Mỗi lần gộp mã; gói 1.5.1 & T (viết), C (sửa)\\
+Kiểm tra kiểu & \texttt{tsc -b} cho toàn bộ frontend & Mỗi lần gộp mã & V\\
+Kiểm tra truy cập & axe-core trên các màn chính & Cuối 1.4.4, 1.4.5 & V\\
+Kiểm thử kịch bản & Chạy tay kịch bản trình diễn (1\,kg bò, báo hết nguyên liệu, phiếu điều tra) trên dữ liệu mẫu & Gói 1.5.1, 1.6.2 & T\\
+Kiểm tra triển khai & Chạy theo README trên máy chưa cài gì & Gói 1.6.1 & T\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Quản lý lỗi.} Lỗi được ghi vào danh sách việc của nhóm, phân ba mức. Mức \emph{nghiêm trọng} là sai tồn, sai tiền, lộ số liệu kiểm kê mù hoặc sai phân quyền; lỗi mức này phải sửa ngay và chặn nghiệm thu. Mức \emph{trung bình} là chức năng chạy sai nhưng có cách làm khác; phải sửa trước nghiệm thu. Mức \emph{nhẹ} là lỗi hiển thị, có thể để lại và ghi vào mục hạn chế.
+
+\textbf{Điều kiện nghiệm thu:} 18/18 AC đạt; không còn lỗi nghiêm trọng hay trung bình; kịch bản trình diễn chạy trọn vẹn trên bản Docker.
