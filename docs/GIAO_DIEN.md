@@ -56,10 +56,9 @@ Taste Skill yêu cầu dùng ảnh thật thay cho hình vẽ bằng div. Các �
 | File | Dùng ở | Tác giả | Giấy phép | Nguồn |
 |---|---|---|---|---|
 | `bep-lua.webp` | Màn đăng nhập, khối cuối landing page (đã cắt bỏ phần áo có logo) | romainguy | CC BY-SA 2.0 | [Wok cooking and fire](https://commons.wikimedia.org/wiki/File:Wok_cooking_and_fire_by_romainguy.jpg) |
-| `mon-PB.webp` | Phở bò | Kritzolina | CC BY-SA 4.0 | [Phở bò in a German restaurant 02](https://commons.wikimedia.org/wiki/File:Ph%E1%BB%9F_b%C3%B2_in_a_German_restaurant_02.jpg) |
 | `mon-BX.webp` | Bò xào | jules | CC BY 2.0 | [Ginger beef stir fry](https://commons.wikimedia.org/wiki/File:Ginger_beef_stir_fry.jpg) |
-| `mon-CC.webp` | Cơm chiên bò | Fumikas Sagisavas | CC0 | [Cumin beef fried rice](https://commons.wikimedia.org/wiki/File:Cumin_beef_fried_rice.jpg) |
-| `mon-RX.webp` | Rau cải xào tỏi (ảnh rau muống xào tỏi) | Andy Li | CC0 | [Morning Glory - Pho](https://commons.wikimedia.org/wiki/File:Morning_Glory_-_Pho_2025-07-25.jpg) |
+| `mon-CC.webp` | Cơm rang bò | Fumikas Sagisavas | CC0 | [Cumin beef fried rice](https://commons.wikimedia.org/wiki/File:Cumin_beef_fried_rice.jpg) |
+| `mon-RX.webp` | Rau muống xào tỏi | Andy Li | CC0 | [Morning Glory - Pho](https://commons.wikimedia.org/wiki/File:Morning_Glory_-_Pho_2025-07-25.jpg) |
 | `mon-TX.webp` | Tôm xào | Jiaqian AirplaneFan | CC BY 3.0 | [Stir-fried shrimp with garlic and vinegar](https://commons.wikimedia.org/wiki/File:Stir-fried_shrimp_with_garlic_and_vinegar_-_panoramio.jpg) |
 | `mon-GR.webp` | Gà rang | PattayaPatrol | CC BY-SA 4.0 | [Crispy stir-fried chicken in chili-garlic sauce](https://commons.wikimedia.org/wiki/File:DSC_9654_Crispy_stir-fried_chicken_tossed_in_a_spicy_chili-garlic_sauce_with_scallions_and_dried_red_chilies.jpg) |
 | `landing/bep-dem.webp` | Landing page, phần mở đầu | Takeaway | CC BY-SA 3.0 | [Chiang Mai restaurant kitchen](https://commons.wikimedia.org/wiki/File:Chiang_Mai_restaurant_kitchen.JPG) |

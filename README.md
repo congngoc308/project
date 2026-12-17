@@ -1,8 +1,8 @@
-# Quản lý vận hành bếp
+# Quản lý bếp nhà hàng bia hơi
 
-Hệ thống giúp nhà hàng **biết chính xác nguyên liệu đi đâu**. Hệ thống so lượng nguyên liệu *đáng lẽ phải dùng* theo số món đã bán với lượng *thực tế đã dùng* (phương pháp AvT, actual vs. theoretical). Khi hai con số lệch nhau, hệ thống chỉ ra lệch bao nhiêu gram, bao nhiêu tiền, trong ca nào, ai chịu trách nhiệm, và buộc quản lý giải trình.
+Hệ thống giúp bếp của một nhà hàng bia hơi **biết chính xác nguyên liệu đi đâu**. Hệ thống so lượng nguyên liệu *đáng lẽ phải dùng* theo số món đã bán với lượng *thực tế đã dùng* (phương pháp AvT, actual vs. theoretical). Khi hai con số lệch nhau, hệ thống chỉ ra lệch bao nhiêu gram, bao nhiêu tiền, trong ca nào, ai chịu trách nhiệm, và buộc quản lý giải trình.
 
-Đồ án xây theo bản mô tả "Hệ thống quản lý vận hành bếp v1.5". Một web app dùng chung cho 4 vai trò: phục vụ, bếp, thủ kho (máy tính bảng) và quản lý (máy tính).
+Đồ án môn MI4414, Dự án 1 "Xây dựng hệ thống quản lý bếp ở nhà hàng bia hơi", xây theo bản mô tả "Hệ thống quản lý vận hành bếp v1.5". Bếp lo các món nhắm (bò xào, bò tái chanh, gà rang, tôm xào tỏi, rau muống xào tỏi, cơm rang bò); bia do quầy quản lý (Dự án 2), không qua bếp. Báo cáo quản lý dự án ở [bao-cao/](bao-cao/). Một web app dùng chung cho 4 vai trò: phục vụ, bếp, thủ kho (máy tính bảng) và quản lý (máy tính).
 
 ![Màn đăng nhập](docs/anh/dang-nhap.webp)
 

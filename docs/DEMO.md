@@ -14,7 +14,7 @@ Khoảng 15–20 phút, bám theo các tiêu chí nghiệm thu AC-01 → AC-18 c
 
 **Tổng quan**: dải **Cần xử lý ngay** ở trên cùng gom các việc tồn (phiếu quá hạn, ca chưa cân trả, phiếu chờ duyệt…), bấm vào là tới màn xử lý.
 - Chênh lệch chưa giải thích được quy ra tiền.
-- Phiếu điều tra đang mở: có 1 phiếu **quá hạn** (rau cải thiếu 450 g, ngày −4).
+- Phiếu điều tra đang mở: có 1 phiếu **quá hạn** (rau muống thiếu 450 g, ngày −4).
 - Tỷ lệ hao hụt ghi đúng lúc so với ghi muộn qua điều tra.
 - Cảnh báo **xu hướng**: thịt bò thiếu 3 kỳ liên tiếp tại Bếp, tức thất thoát đều đặn nằm dưới ngưỡng từng ca (AC-15).
 - Biểu đồ theo bếp trưởng cho thấy Trần Đức Hùng (ca chiều) thiếu đều. Mỗi biểu đồ có nút **Bảng** để xem số.
@@ -24,7 +24,7 @@ Khoảng 15–20 phút, bám theo các tiêu chí nghiệm thu AC-01 → AC-18 c
 | Phiếu | Kết luận | Ý nghĩa |
 |---|---|---|
 | Thịt bò tại Kho, 14 ngày trước | **Nhập sai** | Điều chỉnh có liên kết tới phiếu nhập gốc của Lò mổ Tân Phú; không tính là hao hụt (AC-13) |
-| Thịt bò, 9 ngày trước | **Công thức sai** | Ghi "sai định mức" và tạo phiên bản công thức Phở bò v2 (xem Món & công thức → Lịch sử) |
+| Thịt bò, 9 ngày trước | **Công thức sai** | Ghi "sai định mức" và tạo phiên bản công thức Bò tái chanh v2 (xem Món & công thức → Lịch sử) |
 | Thịt bò ca chiều, 6 ngày trước | **Thất thoát trong ca** | Hao hụt ghi muộn, gắn với ca và bếp trưởng |
 | Tôm, 3 ngày trước | **Báo hết nhầm** | Kiểm kê xác nhận tìm thấy hàng; phần còn lại kết luận "quá tay" |
 
@@ -35,13 +35,13 @@ Khoảng 15–20 phút, bám theo các tiêu chí nghiệm thu AC-01 → AC-18 c
 | Bước | Ai (PIN) | Thao tác | Điểm cần chỉ ra |
 |---|---|---|---|
 | 1 | Phạm Thị Thu, thủ kho (00000) | **Nhập hàng → Phiếu nhập mới**: Thịt bò 1 kg, đơn giá 250000 → **Lưu phiếu, chờ hàng về** → **Xác nhận đã nhận hàng** | Tồn Kho tăng ngay, đơn giá nhập gần nhất = 250 đ/g (AC-06) |
-| 2 | Thủ kho | **Bàn giao → Bàn giao đầu ca**: Thịt bò 1000, Rau cải 1500 → **Tạo phiếu, chuyển bếp trưởng ký** | Màn quản lý: Tổng quan → "Bàn giao đầu ca: Chờ ký". Tồn chưa chuyển sang Bếp (AC-07) |
+| 2 | Thủ kho | **Bàn giao → Bàn giao đầu ca**: Thịt bò 1000, Rau muống 1500 → **Tạo phiếu, chuyển bếp trưởng ký** | Màn quản lý: Tổng quan → "Bàn giao đầu ca: Chờ ký". Tồn chưa chuyển sang Bếp (AC-07) |
 | 3 | Nguyễn Văn Bình, bếp trưởng (00000), trên máy của thủ kho | Cân lại: nhập **980** cho thịt bò → Ký bằng PIN | Bị từ chối vì lệch quá dung sai 5 g; lần ký lỗi được lưu làm bằng chứng. Thẻ phiếu không hiện số thủ kho cân xuất |
 | 4 | Bếp trưởng | Sửa thành **1000** → ký PIN 00000 | Ca sáng chuyển "đang mở", gắn với Nguyễn Văn Bình |
 | 5 | Đặng Thu Trang, phục vụ (00000) | **Đặt món**: bàn B3, Bò xào × 5 → **Gửi bếp** | Món hiện ngay trên danh sách của bếp theo thứ tự xác nhận (SSE, AC-01) |
 | 6 | Hoàng Văn Nam, bếp (00000) | **Bắt đầu nấu** rồi **Xong, ra món** | Trừ kho khi bắt đầu, hoàn tất không trừ thêm (AC-02). Sổ giao dịch kho: tiêu hao 100 g bò |
 | 7 | Quản lý | **Đồng hồ demo → Tới quá giờ kết thúc ca** | Cảnh báo "Ca sáng đã kết thúc mà chưa cân trả" (AC-07) |
-| 8 | Thủ kho | **Cân trả cuối ca**: Thịt bò **0**, Rau cải **1350** → **Chốt cân trả & đóng ca** | Màn cân mù: không có tồn sổ (AC-08). Bếp không vào được màn này |
+| 8 | Thủ kho | **Cân trả cuối ca**: Thịt bò **0**, Rau muống **1350** → **Chốt cân trả & đóng ca** | Màn cân mù: không có tồn sổ (AC-08). Bếp không vào được màn này |
 | 9 | Quản lý | **Tổng quan / Cảnh báo** | "Chênh lệch bắt buộc giải trình: Thịt bò tại Bếp" → **900 g ≈ 225.000 đ**, 900% so với lý thuyết 100 g (AC-11) |
 | 10 | Quản lý | Mở phiếu điều tra | Gợi ý xếp theo mức khả nghi: **Thất thoát trong ca** (cao), **Nhập sai** thấp vì bếp đã cân đủ 1.000 g lúc nhận, Hao hụt chưa ghi (0 phiếu), lịch sử lệch của bếp trưởng này |
 | 11 | Quản lý | Chọn "Thất thoát trong ca", 900 g, ghi căn cứ → **Kết luận & duyệt** | Báo cáo khác → Hao hụt: phần **ghi muộn qua điều tra** tăng 225.000 đ, gắn với ca sáng và Nguyễn Văn Bình |
@@ -52,11 +52,11 @@ Khoảng 15–20 phút, bám theo các tiêu chí nghiệm thu AC-01 → AC-18 c
 
 Làm trước bước 7, trong lúc ca sáng còn mở:
 1. Phục vụ đặt thêm **Bò xào** cho bàn B5, chưa nấu.
-2. Bếp bấm **Báo hết nguyên liệu → Thịt bò**. Bò xào, Phở bò, Cơm chiên bò bị khóa; món của bàn B5 chuyển "Hết nguyên liệu".
+2. Bếp bấm **Báo hết nguyên liệu → Thịt bò**. Bò xào, Bò tái chanh, Cơm rang bò bị khóa; món của bàn B5 chuyển "Hết nguyên liệu".
 3. Phục vụ, tab **Bàn & thông báo**: toast theo bàn và nút **Đổi món / Hủy món**.
 4. Quản lý thấy cảnh báo **"Bếp báo hết Thịt bò khi tồn sổ còn 900 g"** và một phiếu điều tra. Phiếu này **bắt buộc kiểm kê xác nhận** tại Bếp trước khi kết luận (nhập lượng tìm thấy).
 5. **Bán lại** chỉ được khi đã có bàn giao bổ sung, phiếu nhập hoặc kiểm kê xác nhận có hàng.
-6. **Báo hết món** (ví dụ Cơm chiên bò, lý do "hỏng chảo") chỉ khóa bán, tồn kho không đổi (AC-14).
+6. **Báo hết món** (ví dụ Cơm rang bò, lý do "hỏng chảo") chỉ khóa bán, tồn kho không đổi (AC-14).
 
 ## 4. Định mức, ngưỡng, báo cáo
 

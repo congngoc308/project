@@ -1,5 +1,6 @@
 """Dữ liệu tham chiếu: mẫu ca, quy đổi đơn vị, tài khoản, nguyên liệu, món và công thức.
 
+Thực đơn là các món nhắm của một quán bia hơi (bia do quầy quản lý, không qua bếp).
 Dùng chung cho test và cho seed demo. Định lượng bò xào lấy đúng ví dụ trong bản mô tả:
 1 phần = 20 g thịt bò + 30 g rau + 5 ml dầu ăn; giá bò 250.000 đ/kg.
 """
@@ -37,7 +38,7 @@ INGREDIENTS = [
     ("BO", "Thịt bò", "Thịt", "A", "g", "kg", 1000, 250, 40, 1000),
     ("GA", "Thịt gà", "Thịt", "A", "g", "kg", 1000, 120, 60, 1500),
     ("TOM", "Tôm", "Hải sản", "A", "g", "kg", 1000, 300, 40, 800),
-    ("RAU", "Rau cải", "Rau", "A", "g", "kg", 1000, 30, 100, 2000),
+    ("RAU", "Rau muống", "Rau", "A", "g", "kg", 1000, 30, 100, 2000),
     ("TOI", "Tỏi", "Gia vị", "C", "g", "kg", 1000, 60, 50, 300),
     ("OT", "Ớt", "Gia vị", "C", "g", "kg", 1000, 80, 30, 100),
     ("DAU", "Dầu ăn", "Gia vị", "C", "ml", "chai", 1000, 45, 100, 2000),
@@ -49,14 +50,14 @@ INGREDIENTS = [
 # mã, tên, nhóm món, giá, [(mã nguyên liệu, lượng tinh, đơn vị, % hao hụt sơ chế)]
 MENU = [
     ("BX", "Bò xào", "Món xào", 65000, [("BO", 20, "g", 0), ("RAU", 30, "g", 0), ("DAU", 5, "ml", 0)]),
-    ("PB", "Phở bò", "Món nước", 55000, [("BO", 30, "g", 0), ("RAU", 10, "g", 0), ("NM", 5, "ml", 0)]),
+    ("PB", "Bò tái chanh", "Món nhắm", 55000, [("BO", 30, "g", 0), ("RAU", 10, "g", 0), ("NM", 5, "ml", 0)]),
     ("GR", "Gà rang", "Món xào", 60000, [("GA", 108, "g", 10), ("TOI", 5, "g", 0), ("OT", 2, "g", 0),
                                           ("DAU", 10, "ml", 0), ("NM", 5, "ml", 0)]),
-    ("TX", "Tôm xào", "Món xào", 85000, [("TOM", 64, "g", 20), ("RAU", 30, "g", 0), ("TOI", 5, "g", 0),
+    ("TX", "Tôm xào tỏi", "Món xào", 85000, [("TOM", 64, "g", 20), ("RAU", 30, "g", 0), ("TOI", 5, "g", 0),
                                           ("DAU", 10, "ml", 0)]),
-    ("RX", "Rau cải xào tỏi", "Món rau", 35000, [("RAU", 135, "g", 10), ("TOI", 8, "g", 0), ("DAU", 10, "ml", 0),
+    ("RX", "Rau muống xào tỏi", "Món rau", 35000, [("RAU", 135, "g", 10), ("TOI", 8, "g", 0), ("DAU", 10, "ml", 0),
                                                   ("BN", 1, "g", 0)]),
-    ("CC", "Cơm chiên bò", "Cơm", 55000, [("GAO", 150, "g", 0), ("BO", 20, "g", 0), ("TOI", 3, "g", 0),
+    ("CC", "Cơm rang bò", "Cơm", 55000, [("GAO", 150, "g", 0), ("BO", 20, "g", 0), ("TOI", 3, "g", 0),
                                            ("DAU", 15, "ml", 0), ("NM", 3, "ml", 0)]),
 ]
 

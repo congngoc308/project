@@ -5,7 +5,7 @@ Chạy:  python -m seed.demo            (xóa sạch dữ liệu cũ rồi sinh 
 Kịch bản lồng trong dữ liệu:
 - Phần lớn các ca lệch nhỏ trong ngưỡng; ca chiều của bếp trưởng Trần Đức Hùng thiếu thịt bò đều cùng chiều.
 - 14 ngày trước: nhập sai (phiếu ghi 2 kg bò, thực nhận 1,2 kg) → kiểm kê Kho tối → kết luận "nhập sai".
-- 9 ngày trước: công thức phở bò sai → kết luận "sai định mức" + phiên bản công thức mới.
+- 9 ngày trước: công thức bò tái chanh sai → kết luận "sai định mức" + phiên bản công thức mới.
 - 6 ngày trước: ca chiều mất 400 g bò → kết luận "thất thoát trong ca".
 - 4 ngày trước: thiếu rau lớn, phiếu điều tra còn mở → quá hạn.
 - 3 ngày trước: bếp báo hết tôm nhầm → kiểm kê xác nhận tìm thấy 200 g.
@@ -339,7 +339,7 @@ def conclude_open(c: Ctx, day: date, rules: dict) -> None:
         alloc = {"cause": rule, "qty": remaining}
         note = {
             "nhap_sai": "Đối chiếu hóa đơn Lò mổ Tân Phú: chỉ giao 1,2 kg, thủ kho nhập theo số đặt 2 kg",
-            "cong_thuc_sai": "Phở bò thực tế dùng 35 g/bát, công thức ghi 30 g; đã tạo phiên bản mới",
+            "cong_thuc_sai": "Bò tái chanh thực tế dùng 35 g/đĩa, công thức ghi 30 g; đã tạo phiên bản mới",
             "that_thoat_ca": "Bếp trưởng ca không giải trình được 400 g bò; đã lập biên bản",
             "khong_xac_dinh": "Không đủ căn cứ, theo dõi tiếp",
         }[rule]
@@ -354,7 +354,7 @@ def conclude_open(c: Ctx, day: date, rules: dict) -> None:
             catalog.create_version(db, mgr, c.m["PB"], [
                 {"ingredient_id": ln.ingredient_id, "qty": 35 if ln.ingredient.code == "BO" else ln.qty,
                  "unit": ln.unit, "prep_loss_pct": ln.prep_loss_pct} for ln in v.lines
-            ], "Đo lại thực tế: mỗi bát phở dùng 35 g bò")
+            ], "Đo lại thực tế: mỗi đĩa bò tái chanh dùng 35 g bò")
     db.commit()
 
 

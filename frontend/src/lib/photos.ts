@@ -13,9 +13,8 @@ export interface Photo {
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`
 
 export const DISH_PHOTOS: Record<string, Photo> = {
-  PB: { src: "/img/mon-PB.webp", alt: "Tô phở bò với rau thơm", author: "Kritzolina", license: "CC BY-SA 4.0", source: commons("Phở bò in a German restaurant 02.jpg") },
-  BX: { src: "/img/mon-BX.webp", alt: "Đĩa bò xào rau cải", author: "jules", license: "CC BY 2.0", source: commons("Ginger beef stir fry.jpg") },
-  CC: { src: "/img/mon-CC.webp", alt: "Đĩa cơm chiên bò", author: "Fumikas Sagisavas", license: "CC0", source: commons("Cumin beef fried rice.jpg") },
+  BX: { src: "/img/mon-BX.webp", alt: "Đĩa bò xào", author: "jules", license: "CC BY 2.0", source: commons("Ginger beef stir fry.jpg") },
+  CC: { src: "/img/mon-CC.webp", alt: "Đĩa cơm rang bò", author: "Fumikas Sagisavas", license: "CC0", source: commons("Cumin beef fried rice.jpg") },
   RX: { src: "/img/mon-RX.webp", alt: "Đĩa rau xào tỏi", author: "Andy Li", license: "CC0", source: commons("Morning Glory - Pho 2025-07-25.jpg") },
   TX: { src: "/img/mon-TX.webp", alt: "Đĩa tôm xào tỏi", author: "Jiaqian AirplaneFan", license: "CC BY 3.0", source: commons("Stir-fried shrimp with garlic and vinegar - panoramio.jpg") },
   GR: { src: "/img/mon-GR.webp", alt: "Đĩa gà rang ớt tỏi", author: "PattayaPatrol", license: "CC BY-SA 4.0", source: commons("DSC 9654 Crispy stir-fried chicken tossed in a spicy chili-garlic sauce with scallions and dried red chilies.jpg") },

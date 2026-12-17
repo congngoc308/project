@@ -279,7 +279,7 @@ function Footer() {
         <div>
           <Logo />
           <p className="mt-4 mb-0 max-w-[44ch] text-[15px] leading-relaxed text-lp-muted">
-            Hệ thống quản lý vận hành bếp: so thực tế với lý thuyết, quy trách nhiệm theo ca, buộc giải trình khi lệch lớn. Đồ án theo bản mô tả v1.5.
+            Hệ thống quản lý bếp nhà hàng bia hơi: so thực tế với lý thuyết, quy trách nhiệm theo ca, buộc giải trình khi lệch lớn. Đồ án theo bản mô tả v1.5.
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">

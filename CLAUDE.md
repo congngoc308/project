@@ -1,6 +1,6 @@
-# CLAUDE.md — Quản lý vận hành bếp
+# CLAUDE.md — Quản lý bếp nhà hàng bia hơi
 
-Đồ án theo bản mô tả "Hệ thống quản lý vận hành bếp v1.5" (trọng tâm: kiểm soát thất thoát AvT, phân tách nhiệm vụ, buộc giải trình). Đọc README.md để chạy dự án.
+Đồ án theo bản mô tả "Hệ thống quản lý vận hành bếp v1.5" (trọng tâm: kiểm soát thất thoát AvT, phân tách nhiệm vụ, buộc giải trình). Đọc README.md để chạy dự án. Bối cảnh: bếp của nhà hàng bia hơi (MI4414, Dự án 1); thực đơn là món nhắm, bia thuộc quầy. Báo cáo quản lý dự án (LaTeX) ở `bao-cao/`.
 
 ## Bất biến phải giữ
 
